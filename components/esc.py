@@ -18,6 +18,8 @@ STLINK_WIDTH = 12.25  # STEP, detachable strip on the -X side
 BREAK_GAP = 1.0  # STEP, slotted gap between the strip and the ESC
 POWER_PADS = [(-7.25, -18.4), (7.25, -18.4)]  # photo (reference/esc), negative then positive
 POWER_PAD_SIZE = (3.0, 4.2)  # photo
+MOTOR_PADS = [(-6.07, 19.15), (0.12, 19.15), (6.33, 19.15)]  # STEP, centered on the pad vias; phases U, V, W
+MOTOR_PAD_SIZE = (4.2, 2.8)  # photo
 
 STEP_ESC_MIN_X = STLINK_WIDTH + BREAK_GAP
 STEP_BREAK_X = STLINK_WIDTH + BREAK_GAP / 2

@@ -3,13 +3,11 @@
 Frame: mating axis along Z, origin on the axis at the housing's rear face, mating face toward +Z and the solder cups toward -Z.
 The power contacts lie along X; the cups are half cylinders with their flat faces on the Y=0 plane and their solid half toward +Y.
 The drawing only gives the section along the contacts; the thickness and the cups are estimated from the product photos.
-ON_ESC mounts it on components.esc, with the cups' flat faces soldered onto the battery pads.
 """
 
-from build123d import Align, Box, Color, Compound, Cylinder, Pos, RectangleRounded, Rot, extrude
+from build123d import Align, Box, Color, Compound, Cylinder, Pos, RectangleRounded, extrude
 
-from components import esc as e
-from sslcad import build, instance
+from sslcad import build
 
 HOUSING_HEIGHT = 22.56  # drawing, along the contacts
 HOUSING_THICKNESS = 11.7  # assumed, the male shroud's walls equal on all sides
@@ -30,9 +28,6 @@ CUP_LENGTH = FEMALE_LENGTH - FEMALE_HOUSING_LENGTH
 CUP_DIAMETER = 5.0  # photo
 MALE_HOUSING_LENGTH = MALE_LENGTH - CUP_LENGTH
 MALE_CAVITY_DEPTH = FEMALE_HOUSING_LENGTH - FEMALE_SKIRT_LENGTH
-
-# The ESC is the load, so it gets the male side
-ON_ESC = Pos(0, -e.ESC_SIZE[1] / 2, e.PCB_THICKNESS) * Rot(X=90)
 
 
 def _block(size: tuple[float, float], length: float, radius: float = CORNER_RADIUS):
@@ -67,11 +62,6 @@ def xt90i(male: bool = True) -> Compound:
     return Compound(label="xt90i_male" if male else "xt90i_female", children=[housing, contact])
 
 
-def esc_with_xt90i(with_stlink: bool = True) -> Compound:
-    """ESC with its male XT90I, in the ESC's frame."""
-    return Compound(label="esc_with_xt90i", children=[e.esc(with_stlink), instance(xt90i(), ON_ESC)])
-
-
 if __name__ == "__main__":
     for male, length in ((True, MALE_LENGTH), (False, FEMALE_LENGTH)):
         c = xt90i(male)
@@ -80,15 +70,3 @@ if __name__ == "__main__":
         assert abs(bb.size.Z - length) < 1e-6 and abs(bb.size.X - HOUSING_HEIGHT) < 1e-6
         build(c, c.label)
 
-    connector = instance(xt90i(), ON_ESC)
-    cups = connector.children[1]
-    for x, y in e.POWER_PADS:
-        pad = Pos(x, y, e.PCB_THICKNESS) * Box(*e.POWER_PAD_SIZE, 0.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        assert (overlap := instance(cups, connector.location) & pad) is not None and overlap.volume > 0.1, f"no cup on the pad at {x}"
-    board = e.esc()
-    for part in board.children:
-        placed = instance(part, board.location)
-        for child in connector.children:
-            clash = instance(child, connector.location) & placed
-            assert clash is None or clash.volume < 1e-3, f"{child.label} hits {part.label}"
-    build(esc_with_xt90i(), "esc_with_xt90i", export=False)

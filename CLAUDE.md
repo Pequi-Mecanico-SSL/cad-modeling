@@ -30,12 +30,17 @@ Parametric, code-only CAD for the Pequi SSL robot, using [build123d](https://bui
 | `drive_motor` | Nanotec DF45L024048-A STEP + datasheet | 4 |
 | `omni_wheel` | GTF Robots 50 mm v4 STEP, bore reduced to the real Ø4 | 4 |
 | `esc` | ST B-G431B-ESC1 STEP (the detachable ST-LINK strip stays on) + UM2516 photo for the battery pads | 4 |
-| `xt90i` | XT90I vendor drawing + photos; `esc_with_xt90i()` solders the male side onto the ESC battery pads | 4 |
+| `xt90i` | XT90I vendor drawing + photos | 4 |
+| `mr60` | Amass MR60PB-M STEP (candidate from `mechanics`), motor phase connector | 4 |
+| `esc_module` | the ESC as mounted: male XT90I soldered on the battery pads, MR60 on the motor pads | 4 |
 | `raspberry_pi` | Raspberry Pi 4B STEP + dimension drawing | 1 |
 | `can_hat` | Waveshare RS485 CAN HAT STEP; `pi_stack()` mounts it on the Pi | 1 |
 | `imu` | Pololu MinIMU-9 v5 STEP | 1 |
 | `kicker_board` | ZJUNlict Booster Board 2019 KiCad/STEP conversion + photos; tall parts (caps, rocker) as envelopes | 1 |
 | `solenoid` | SOLETEC 018 drawing (kicker) | 1 |
+| `battery` | GNB 6S 1500 mAh LiHV, store listings + photos | 1 |
+| `xl4015` | XL4015 buck module (6S to 5 V for the Pi), store listing + photos | 1 |
+| `can_hub` | our CAN star hub on perfboard, 5 JST-XH headers (JST datasheet) | 1 |
 
 ## Conventions
 
