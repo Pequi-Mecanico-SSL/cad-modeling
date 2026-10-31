@@ -33,7 +33,7 @@ def _volume(shape: Shape) -> float:
 def build(shape: Shape, name: str, render: bool = True, export: bool = True) -> Path:
     """Print a geometry summary and write out/<name>/<name>.png, plus .step/.stl when `export` is set.
 
-    Vendor models pass export=False: their STEP already exists and their fine STL is huge.
+    Vendor models that are only moved into our frame pass export=False: their STEP already exists in imports/.
     Pass --show on the command line to also send the shape to a running ocp_vscode viewer.
     """
     out = OUT_DIR / name

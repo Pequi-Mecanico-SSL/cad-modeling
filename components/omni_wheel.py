@@ -48,4 +48,4 @@ if __name__ == "__main__":
     snug = Pos(Z=-HUB_LENGTH) * Cylinder(BORE_DIAMETER / 2 + 0.05, HUB_LENGTH + BORE_TOP, align=(Align.CENTER, Align.CENTER, Align.MIN))
     wall = math.pi * ((BORE_DIAMETER / 2 + 0.05) ** 2 - (BORE_DIAMETER / 2) ** 2) * (HUB_LENGTH + BORE_TOP)
     assert abs((wheel & snug).volume - wall) < 0.01 * wall, f"the bore must be {BORE_DIAMETER} mm"
-    build(wheel, "omni_wheel", export=False)
+    build(wheel, "omni_wheel")

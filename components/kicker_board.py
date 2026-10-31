@@ -5,6 +5,7 @@ Frame: PCB bottom at Z=0, component side up, origin at the center of the smalles
 +Y toward the straight edge.
 The conversion only has 3D models for L2, the XT60 and C19/C20; the tall parts (the two 200 V capacitors, soldered
 upright into the CAP_IN connector footprints J1/J2, and the rocker switch) are added as envelopes from measurements and photos.
+The other ~80 parts are missing, so the exported model is only good for clearances to the tall parts.
 """
 
 import math
@@ -128,4 +129,4 @@ if __name__ == "__main__":
         assert (clash := pcb & probe) is None or clash.volume < 1e-3, f"mounting hole at ({x:.2f}, {y:.2f}) is not clear"
     xt60 = next(c for c in board.children if c.label == "xt60")
     assert xt60.bounding_box().max.Z > PCB_THICKNESS + 5, "the XT60 body must sit on the component side"
-    build(board, "kicker_board", export=False)
+    build(board, "kicker_board")

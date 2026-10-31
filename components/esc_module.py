@@ -43,4 +43,4 @@ if __name__ == "__main__":
         for c in connectors:
             clash = c & placed
             assert clash is None or clash.volume < 1e-3, f"{c.label} hits {part.label}"
-    build(module, "esc_module", export=False)
+    build(module, "esc_module")

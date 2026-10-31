@@ -55,4 +55,4 @@ if __name__ == "__main__":
     # The cut runs through the middle of the break gap
     assert abs(bb.max.X - ESC_SIZE[0] / 2) < 0.01 and abs(bb.min.X + ESC_SIZE[0] / 2 + BREAK_GAP / 2) < 0.01
     build(esc(), "esc", export=False)
-    build(esc(with_stlink=False), "esc_without_stlink", export=False)
+    build(esc(with_stlink=False), "esc_without_stlink")

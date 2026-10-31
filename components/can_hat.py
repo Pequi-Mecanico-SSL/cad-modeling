@@ -52,4 +52,4 @@ if __name__ == "__main__":
     assert len(shared) == 2, f"expected 2 shared mounting holes, got {shared}"
 
     build(hat, "can_hat", export=False)
-    build(pi_stack(), "pi_stack", export=False)
+    build(pi_stack(), "pi_stack")

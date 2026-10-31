@@ -6,7 +6,8 @@ Parametric, code-only CAD for the Pequi SSL robot, using [build123d](https://bui
 
 - `sslcad/`: shared helpers
   - `build(shape, name, export=True)` prints bbox, volume and per-child volumes, renders `out/<name>/<name>.png`
-    and, with `export`, writes `.step`/`.stl` (vendor models pass `export=False`)
+    and, with `export`, writes `.step`/`.stl`. Vendor models only moved into their frame pass `export=False`;
+    anything we change or combine is exported
   - `load_step(name)` loads (and caches) a vendor model from `imports/`
   - `instance(shape, loc)` places a copy that shares geometry with `shape`
   - `check_robot_envelope(shape)` fails if anything is outside the 180 mm × 150 mm robot cylinder
