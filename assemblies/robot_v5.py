@@ -19,6 +19,7 @@ from itertools import combinations
 from build123d import Align, Box, Color, Compound, Cylinder, Pos, Rot, Sphere, import_step
 
 from components import esc as esc_c
+from components import placas_pequi as pq
 from parts import kicker as k
 from sslcad import build, check_robot_envelope, instance
 
@@ -42,8 +43,13 @@ DF45M_STEP_FLANGE_Z = 4.0  # STEP: flange face at Z=4, body to Z=-17.6, shaft to
 TAB_FLIP = (True, False, False, False)  # clock the motor 180 deg so its cable tab points away from the dribbler
 R_MOTOR_BACK = R_FLANGE - MOTOR_LEN
 MAGNET_T, AIR_GAP = 2.5, 1.5
-ENC_PCB = (2.6, 25.0, 25.0)  # assumed AS5047P module: thickness with chip, width, height
-DRIB_ENC_PCB = (1.6 + 1.0, 18.0, 20.0)  # our own milled AS5047P board for the dribbler (chip 6 mm from the front edge)
+# our milled AS5047P board (pequi-ssl/placas/as5047p), the same on the wheels and the dribbler: 18.1 x 20.1, chip
+# (TSSOP, 1.2 high, Hall array at the package centre) 6 mm from one short edge and centred on the other axis
+ENC_W, ENC_H = pq.size("as5047p")
+ENC_CHIP_X = 6.0
+ENC_PCB = (pq.PCB_T + 1.2, ENC_W, ENC_H)  # thickness with chip, width, height
+ENC_T = (-ENC_CHIP_X, ENC_W - ENC_CHIP_X)  # tangential span around the motor axis
+DRIB_ENC_PCB = ENC_PCB
 HOLDER_T = 2.0
 R_ENC_BACK = R_MOTOR_BACK - MAGNET_T - AIR_GAP - ENC_PCB[0] - HOLDER_T
 
@@ -76,8 +82,10 @@ SHELL_T, SHELL_Z0, SHELL_R = 1.5, 62.0, 89.8
 BATTERY = (78.0, 39.5, 35.0)  # 6S 1100, largest of the CNHL Black V2 / Turnigy Graphene listings
 CAP_D, CAP_L = 30.0, 35.0  # Chemi-Con ESMQ 1500 uF 200 V, 30 x 35, two, lying
 KICKER_BOARD = (70.0, 100.0, 1.6, 12.0)  # x, y, PCB, tallest part: adapted A-Team board outline (target)
-POWER_BOARD = (31.0, 55.0, 15.0)  # assumed: PTCs, XT30, blade fuse, switch (x, y, z)
-STANDOFF = 2.0
+POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 33: back edge (CAN side) at x 38.5, long side along y
+POWER_STANDOFF = 5.5  # copper side down; the buck inductor (4.5) hangs under it
+BRIDGE_XY = (9.5, 48.0)  # pequi-ssl/placas/can_bridge on deck B beside the ROCK 4D, copper side down
+BRIDGE_STANDOFF = 3.0
 ELRS = (26.0, 16.0, 6.0)  # assumed receiver; antenna not modeled
 ROCK4D_STEP_BB = ((-20.80, -49.54, -3.50), (38.46, 38.24, 17.46))  # STEP bbox: board along Y
 
@@ -125,11 +133,11 @@ def wheel_module(i, a):
     out.append(_named(br, f"bracket_{i}", BLUE))
     out.append(_named(_cyl_r(a, R_MOTOR_BACK - MAGNET_T, R_MOTOR_BACK, 6.0, AXIS_Z), f"magnet_{i}", Color(0.6, 0.1, 0.1)))
     pcb_r1 = R_MOTOR_BACK - MAGNET_T - AIR_GAP
-    out.append(_named(_box_r(a, pcb_r1 - ENC_PCB[0], pcb_r1, -ENC_PCB[1] / 2, ENC_PCB[1] / 2, AXIS_Z - ENC_PCB[2] / 2, AXIS_Z + ENC_PCB[2] / 2),
+    out.append(_named(_box_r(a, pcb_r1 - ENC_PCB[0], pcb_r1, *ENC_T, AXIS_Z - ENC_PCB[2] / 2, AXIS_Z + ENC_PCB[2] / 2),
                       f"encoder_{i}", Color(0.1, 0.5, 0.2)))
     # encoder holder: printed plate hung from the divider, PCB screwed on its outer face
-    h = _box_r(a, R_ENC_BACK, R_ENC_BACK + HOLDER_T, -ENC_PCB[1] / 2, ENC_PCB[1] / 2, AXIS_Z - ENC_PCB[2] / 2, DIV_Z0)
-    h += _box_r(a, R_ENC_BACK - 6, R_ENC_BACK + HOLDER_T, -ENC_PCB[1] / 2, ENC_PCB[1] / 2, DIV_Z0 - 3, DIV_Z0)
+    h = _box_r(a, R_ENC_BACK, R_ENC_BACK + HOLDER_T, *ENC_T, AXIS_Z - ENC_PCB[2] / 2, DIV_Z0)
+    h += _box_r(a, R_ENC_BACK - 6, R_ENC_BACK + HOLDER_T, *ENC_T, DIV_Z0 - 3, DIV_Z0)
     out.append(_named(h, f"encoder_holder_{i}", BLUE))
     return out
 
@@ -269,14 +277,17 @@ def upper_floor():
     out.append(_named(_box(-80, -80 + bx, -by / 2, by / 2, za, za + bz), "battery_6s_1100", Color(0.95, 0.85, 0.2)))
     for i, y in enumerate((-17.0, 17.0)):
         out.append(_named(Pos(20.0, y, za + CAP_D / 2) * Rot(Y=90) * Cylinder(CAP_D / 2, CAP_L), f"capacitor_{i}", Color(0.1, 0.1, 0.4)))
-    px0 = 20.0 + CAP_L / 2 + 1.0
-    out.append(_named(_box(px0, px0 + POWER_BOARD[0], -POWER_BOARD[1] / 2, POWER_BOARD[1] / 2, za + STANDOFF, za + STANDOFF + POWER_BOARD[2]), "power_board", Color(0.1, 0.4, 0.1)))
+    pw, _ = pq.size("energia")
+    # flattened to its solids: booleans on a moved nested compound use the children's unmoved geometry
+    pb = Compound((Pos(POWER_X0, POWER_Y_MID + pw / 2, za + POWER_STANDOFF) * Rot(Z=-90) * pq.board("energia")).solids())
+    out.append(_named(pb, "power_board", Color(0.1, 0.4, 0.1)))
     zb = DECK_B_Z + DECK_T
     kx, ky, kt, kh = KICKER_BOARD
     out.append(_named(_box(-72, -72 + kx, -ky / 2, ky / 2, zb + 4, zb + 4 + kt + kh), "kicker_board", Color(0.1, 0.35, 0.1)))
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
     out.append(_named(_box(10, 10 + (mx1 - mx0), -(my1 - my0) / 2, (my1 - my0) / 2, zb + 5, zb + 5 + (mz1 - mz0)), "radxa_rock4d", Color(0.1, 0.1, 0.1)))
     out.append(_named(_box(-40, -40 + ELRS[0], 58, 58 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
+    out.append(_named(Compound((Pos(*BRIDGE_XY, zb + BRIDGE_STANDOFF) * pq.board("can_bridge")).solids()), "can_bridge", Color(0.1, 0.4, 0.1)))
     shell = Pos(Z=SHELL_Z0) * (Cylinder(SHELL_R, TOP_Z + TOP_T - SHELL_Z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
                                - Cylinder(SHELL_R - SHELL_T, 300, align=(Align.CENTER, Align.CENTER, Align.MIN)))
     shell -= Pos(k.FRONT_X, -100, 0) * Box(50, 200, 300, align=(Align.MIN, Align.MIN, Align.MIN))
