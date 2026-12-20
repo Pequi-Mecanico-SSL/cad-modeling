@@ -116,7 +116,12 @@ def winding(z0: float) -> Part:
 
 
 CRADLE_Y = FLANGE_W / 2 + SIDE_T
-EAR_W = 8.0  # mounting ears on each side, at the base plate top
+EAR_W = 8.0  # mounting ears on each side; robot_v5 puts them at the top of the cradle and hangs it from the divider
+EAR_SETBACK = 14.0  # front ears stay behind the dribbler side plates
+
+
+def ear_x():
+    return (BOB_X0 - REAR_WALL_T + 2, BOB_X1 - EAR_SETBACK - EAR_W)
 
 
 def cradle(plate_top_z: float) -> Part:
@@ -134,7 +139,7 @@ def cradle(plate_top_z: float) -> Part:
                   s * CRADLE_Y + 1 if s > 0 else -CRADLE_Y + 3, CHIP_Z0 + 3, STACK_TOP - 3)
     # mounting ears
     for s in (-1, 1):
-        for x in (x0 + 2, x1 - 2 - EAR_W):
+        for x in ear_x():
             ear = _box(x, x + EAR_W, s * CRADLE_Y if s > 0 else -CRADLE_Y - EAR_W,
                        s * CRADLE_Y + EAR_W if s > 0 else -CRADLE_Y, plate_top_z, plate_top_z + 3)
             ear -= Pos(x + EAR_W / 2, s * (CRADLE_Y + EAR_W / 2), plate_top_z) * Cylinder(M3 / 2, 10)

@@ -50,7 +50,10 @@ def render_views(shape: Shape, path: Path, title: str = "", size: int = 700) -> 
     tolerance = max(bb.diagonal / 2000, 0.01)
     by_color: dict[tuple | str, list[pv.PolyData]] = {}
     for i, (leaf, loc, leaf_color) in enumerate(_leaves(shape)):
-        mesh = _to_polydata(leaf, tolerance, loc)
+        try:
+            mesh = _to_polydata(leaf, tolerance, loc)
+        except AttributeError:  # some vendor faces (tiny SMD parts) fail to mesh; skip them in the picture only
+            continue
         if mesh.n_points == 0:
             continue
         color = PALETTE[i % len(PALETTE)] if leaf_color is None else tuple(round(c, 3) for c in tuple(leaf_color)[:3])
