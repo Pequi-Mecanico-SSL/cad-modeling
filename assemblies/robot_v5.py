@@ -1,11 +1,13 @@
 """Robot v5, complete, 4 wheels, built around a central divider.
 
 Architecture (Gustavo, 20/12/2026): the divider is the structure. Everything of the lower floor hangs from its underside
-(motor brackets with motors and encoders, kicker module, dribbler, ESCs); the upper floor sits on it. The bottom is only a
+(motor brackets with motors and encoders, kicker module, dribbler, ESCs); the upper floor sits on it. Each ESC lies flat
+on the divider underside right over its motor. The hat (shell + vision pattern plate) is held by magnets on the top columns,
+so it lifts off in one move during a game. The bottom is only a
 removable cover carrying the two optical (mouse) sensors, so taking the cover off opens the whole lower floor.
 
 Checks run on simple envelopes of every part (fast booleans); the render and the STEP use the real vendor models
-(A-Team OmniWheel from their Onshape, Nanotec DF45M STEP, GrabCAD 1404, Radxa ROCK 4D STEP) placed with the same
+(A-Team OmniWheel from their Onshape, Nanotec DF45M STEP, GrabCAD 1404, Radxa ROCK 4D STEP, team B-G431B-ESC1 STEP) placed with the same
 transforms, and `check_envelopes_match` asserts each real model sits inside its envelope.
 
 Frame: floor at Z=0, robot centered on the Z axis, front along +X.
@@ -16,8 +18,9 @@ from itertools import combinations
 
 from build123d import Align, Box, Color, Compound, Cylinder, Pos, Rot, Sphere, import_step
 
+from components import esc as esc_c
 from parts import kicker as k
-from sslcad import build, check_robot_envelope
+from sslcad import build, check_robot_envelope, instance
 
 ANGLES = (60.0, 135.0, 225.0, 300.0)
 BLUE, GREY, BLACK = Color(0.2, 0.45, 0.75), Color(0.55, 0.6, 0.68), Color(0.15, 0.15, 0.15)
@@ -25,7 +28,7 @@ R_IN = 88.0
 
 # --- bottom cover and divider ---
 COVER_Z0, COVER_T = 3.0, 2.0  # 3 mm ground clearance
-DIV_Z0, DIV_T = 56.0, 4.0  # central divider: everything below hangs from here
+DIV_Z0, DIV_T = 59.0, 4.0  # central divider: everything below hangs from here; 59 leaves room for a flat ESC over each motor
 DIV_TOP = DIV_Z0 + DIV_T
 
 # --- wheel + motor (radial frame) ---
@@ -40,21 +43,30 @@ TAB_FLIP = (True, False, False, False)  # clock the motor 180 deg so its cable t
 R_MOTOR_BACK = R_FLANGE - MOTOR_LEN
 MAGNET_T, AIR_GAP = 2.5, 1.5
 ENC_PCB = (2.6, 25.0, 25.0)  # assumed AS5047P module: thickness with chip, width, height
+DRIB_ENC_PCB = (1.6 + 1.0, 18.0, 20.0)  # our own milled AS5047P board for the dribbler (chip 6 mm from the front edge)
 HOLDER_T = 2.0
 R_ENC_BACK = R_MOTOR_BACK - MAGNET_T - AIR_GAP - ENC_PCB[0] - HOLDER_T
 
-# --- dribbler: bar, bearings in side plates hung from the divider, 1404 on +Y, its encoder on -Y ---
+# --- dribbler: bar, bearings in side plates hung from the divider, 1404 on +Y behind the bar (1:1 gears), encoder on -Y ---
+# The 1404 (D 17.9) coaxial with the D12 bar would stick 3 mm past the bar front and push the top-view hull over the
+# ball beyond the 20% rule (checked in ball_coverage); a D18 bar instead hits the kick plunger. So: one gear pair 1:1.
 BAR_Y0, BAR_Y1 = -32.0, 22.0  # asymmetric: ball stays at Y=0, the 1404 side is short so it clears the front wheel
 SIDE_PLATE_T = 3.0
-COUPLER_T = 2.0
+GEAR_PD, GEAR_T = 10.0, 2.0  # module 0.5, 20 teeth, both gears: centre distance 10
 M1404_D, M1404_L = 17.9, 14.63  # GrabCAD 1404 STEP (base face at Z=-0.13, bell top at 14.5)
 MOUNT_T = 3.0
-Y_1404_TOP = BAR_Y1 + SIDE_PLATE_T + COUPLER_T
+M1404_X = k.BAR_X - GEAR_PD  # motor axis right behind the bar, same height
+Y_1404_TOP = BAR_Y1 + SIDE_PLATE_T + GEAR_T
 Y_1404_BASE = Y_1404_TOP + M1404_L
 DRIB_ENC_Y = BAR_Y0 - SIDE_PLATE_T - 1.5 - AIR_GAP
 
 # --- ESCs and optical sensors ---
-ESC = (36.0, 10.0, 46.0)  # standing ESC1 in its case: width x thickness x height, hung from the divider
+# ESC1 without the ST-LINK strip, lying flat: 41 tangential x 18.25 radial x 4.76 (STEP: Z -1.4..3.36 in esc.py's frame)
+ESC_L, ESC_W, ESC_T = esc_c.ESC_SIZE[1], 18.25, 4.76
+ESC_PAD = 1.0  # insulating thermal pad between the ESC and the divider
+ESC_R0 = R_MOTOR_BACK - 0.3  # ESC radial start; ends at ESC_R0 + ESC_W, just behind the motor flange
+ESC_Z1 = DIV_Z0 - ESC_PAD
+ESC_Z0 = ESC_Z1 - ESC_T
 PMW = dict(lens=(21.0, 19.0), lens_z=(2.4, 9.8), pcb=(28.0, 21.0), pcb_z=(9.8, 13.4))  # PMW3389 + LM19 lens, assumed
 
 # --- upper floor ---
@@ -106,7 +118,9 @@ def wheel_module(i, a):
            _named(motor, f"motor_{i}", BLACK)]
     # bracket: plate between flange and wheel, top flange screwed to the divider (printed PA/PETG)
     br = _box_r(a, R_FLANGE, R_FLANGE + BRACKET_T, -26, 26, COVER_Z0 + COVER_T + 1.0, DIV_Z0)
-    br += _box_r(a, R_FLANGE - 14.0, R_FLANGE + BRACKET_T, -26, 26, DIV_Z0 - BRACKET_FLANGE, DIV_Z0)
+    br += _box_r(a, ESC_R0 + ESC_W + 0.5, R_FLANGE + BRACKET_T, -26, 26, DIV_Z0 - BRACKET_FLANGE, DIV_Z0)
+    for t0 in (-26.0, ESC_L / 2 + 1.0):  # wings beside the ESC carry the screws to the divider
+        br += _box_r(a, R_FLANGE - 14.0, R_FLANGE + BRACKET_T, t0, t0 + 26 - ESC_L / 2 - 1.0, DIV_Z0 - BRACKET_FLANGE, DIV_Z0)
     br -= _cyl_r(a, R_FLANGE - 1, R_FLANGE + BRACKET_T + 1, 16.4, AXIS_Z)
     out.append(_named(br, f"bracket_{i}", BLUE))
     out.append(_named(_cyl_r(a, R_MOTOR_BACK - MAGNET_T, R_MOTOR_BACK, 6.0, AXIS_Z), f"magnet_{i}", Color(0.6, 0.1, 0.1)))
@@ -139,14 +153,28 @@ def dribbler():
     out = [_named(yc(BAR_Y0, BAR_Y1, k.BAR_DIAMETER), "dribbler_bar", Color(0.9, 0.5, 0.1))]
     for s, nm, y0 in ((1, "L", BAR_Y1), (-1, "R", BAR_Y0)):
         out.append(_named(_box(x - 14, x + 6, min(y0, y0 + s * SIDE_PLATE_T), max(y0, y0 + s * SIDE_PLATE_T), z - 9, DIV_Z0), f"dribbler_side_{nm}", BLUE))
-    out.append(_named(yc(BAR_Y1 + SIDE_PLATE_T, Y_1404_TOP, 8.0), "dribbler_coupler", Color(0.75, 0.77, 0.8)))
-    out.append(_named(yc(Y_1404_TOP, Y_1404_BASE, M1404_D), "dribbler_motor_1404", BLACK))
-    out.append(_named(_box(x - 10, x + 6, Y_1404_BASE, Y_1404_BASE + MOUNT_T, z - 10, DIV_Z0), "dribbler_motor_mount", BLUE))
+    def ycm(y0, y1, d):
+        return Pos(M1404_X, (y0 + y1) / 2, z) * Rot(X=90) * Cylinder(d / 2, abs(y1 - y0))
+
+    y0g = BAR_Y1 + SIDE_PLATE_T
+    out.append(_named(yc(y0g, Y_1404_TOP, GEAR_PD - 0.1), "dribbler_gear_bar", Color(0.75, 0.77, 0.8)))  # pitch circles
+    out.append(_named(ycm(y0g, Y_1404_TOP, GEAR_PD - 0.1), "dribbler_gear_motor", Color(0.75, 0.77, 0.8)))
+    out.append(_named(ycm(Y_1404_TOP, Y_1404_BASE, M1404_D), "dribbler_motor_1404", BLACK))
+    xm = M1404_X
+    # mount: plate on the 1404 base (x 50.5..62 fits between motor_0 and bracket_0), joined over the motor to the +Y side
+    # plate; stays under the bracket flange
+    ztop = DIV_Z0 - BRACKET_FLANGE - 0.5
+    mount = _box(xm - 5.5, xm + 6, Y_1404_BASE, Y_1404_BASE + MOUNT_T, z - 10, ztop)
+    mount += _box(xm - 5.5, xm - 1.5, BAR_Y1 + SIDE_PLATE_T, Y_1404_BASE, z + M1404_D / 2 + 0.5, ztop)
+    out.append(_named(mount, "dribbler_motor_mount", BLUE))
     out.append(_named(yc(BAR_Y0 - SIDE_PLATE_T - 1.5, BAR_Y0 - SIDE_PLATE_T, 6.0), "dribbler_magnet", Color(0.6, 0.1, 0.1)))
     yp = DRIB_ENC_Y
-    out.append(_named(_box(x - ENC_PCB[1] / 2, x + ENC_PCB[1] / 2, yp - ENC_PCB[0], yp, z - ENC_PCB[2] / 2, z + ENC_PCB[2] / 2), "dribbler_encoder", Color(0.1, 0.5, 0.2)))
+    # own AS5047P board: chip on the bar axis, 6 mm from the board's front edge so nothing passes the front line
+    ex1 = k.FRONT_X
+    t, w, h = DRIB_ENC_PCB
+    out.append(_named(_box(ex1 - w, ex1, yp - t, yp, z - h / 2, z + h / 2), "dribbler_encoder", Color(0.1, 0.5, 0.2)))
     # cap screwed to the -Y side plate; stops below the motor bracket's top flange
-    out.append(_named(_box(x - 14, x + 6, yp - ENC_PCB[0] - HOLDER_T, yp - ENC_PCB[0], z - 9, DIV_Z0 - BRACKET_FLANGE - 0.5), "dribbler_encoder_cap", BLUE))
+    out.append(_named(_box(ex1 - w, ex1, yp - t - HOLDER_T, yp - t, z - 9, DIV_Z0 - BRACKET_FLANGE - 0.5), "dribbler_encoder_cap", BLUE))
     return out
 
 
@@ -169,7 +197,6 @@ def _overlaps(a, obstacles):
     return False
 
 
-_ENV = Cylinder(87.5, 200, align=(Align.CENTER, Align.CENTER, Align.MIN))
 _CACHE = {}
 
 
@@ -179,48 +206,19 @@ def _inside_footprint(cx, cy, ang, w, t, r=87.5):
     return all(math.hypot(cx + u * c - v * s_, cy + u * s_ + v * c) <= r for u in (-w / 2, w / 2) for v in (-t / 2, t / 2))
 
 
-def _esc_box(cx, cy, ang):
-    w, t, h = ESC
-    return Pos(cx, cy, DIV_Z0 - h) * Rot(Z=ang) * Box(w, t, h, align=(Align.CENTER, Align.CENTER, Align.MIN))
-
-
-def escs(obstacles):
-    """One ESC per motor, as close to its motor as it fits; the dribbler ESC as close to the 1404 as it fits."""
-    if "escs" not in _CACHE:
-        placed, spots = [], []
-        targets = [(R_MOTOR_BACK * math.cos(math.radians(a)), R_MOTOR_BACK * math.sin(math.radians(a)), a + 90) for a in ANGLES]
-        for tx, ty, ang0 in targets:
-            cands = []
-            for cx in range(-87, 88, 3):
-                for cy in range(-87, 88, 3):
-                    d = math.hypot(cx - tx, cy - ty)
-                    if d > 42:
-                        continue
-                    for dang in (0, 20, -20, 45, -45, 90):
-                        if _inside_footprint(cx, cy, ang0 + dang, ESC[0], ESC[1]):
-                            cands.append((d, cx, cy, ang0 + dang))
-            cands.sort()
-            for d, cx, cy, ang in cands:
-                e = _esc_box(cx, cy, ang)
-                if _overlaps(e, obstacles + placed):
-                    continue
-                placed.append(e)
-                spots.append((cx, cy, ang % 180, round(d)))
-                break
-            else:
-                spots.append(None)
-        _CACHE["escs"] = spots
-        print("ESC spots (x, y, angle, distance to its motor mm):", spots)
-    out = [_named(_esc_box(cx, cy, ang), f"esc_{i}", Color(0.2, 0.7, 0.3)) for i, (cx, cy, ang, _) in enumerate(s for s in _CACHE["escs"] if s)]
+def escs():
+    """One ESC flat on the divider underside right over its motor (phase wires ~25 mm to the motor's cable tab),
+    the dribbler ESC flat over the kicker."""
+    out = [_named(_box_r(a, ESC_R0, ESC_R0 + ESC_W, -ESC_L / 2, ESC_L / 2, ESC_Z0, ESC_Z1), f"esc_{i}", Color(0.2, 0.7, 0.3))
+           for i, a in enumerate(ANGLES)]
     out.append(_named(DRIBBLER_ESC_BOX(), "esc_dribbler", Color(0.2, 0.7, 0.3)))
     return out
 
 
 def DRIBBLER_ESC_BOX():
-    """Dribbler ESC lying under the divider, over the kicker clamp and between the kicker hangers (46 along X)."""
-    w, t, h = ESC
+    """Dribbler ESC flat under the divider, over the kicker clamp and between the kicker hangers (41 along X)."""
     x0 = k.ear_x()[0] + k.EAR_W + 1.0
-    return _box(x0, x0 + h, -w / 2, w / 2, DIV_Z0 - 1.0 - t, DIV_Z0 - 1.0)
+    return _box(x0, x0 + ESC_L, -ESC_W / 2, ESC_W / 2, ESC_Z0, ESC_Z1)
 
 
 def pmw(x, y, label):
@@ -255,6 +253,7 @@ def optical_sensors(obstacles):
 # ---------------- upper floor (on the divider) ----------------
 COLUMNS_DIV_B = [(-30, -60), (-30, 60), (45, -45), (45, 45), (-84, 0)]
 COLUMNS_B_TOP = [(-60, -58), (-60, 58), (40, -55), (40, 55)]
+HAT_MAGNET = (8.0, 3.0)  # N52 disc in each top column; its mate (magnet or steel washer) glued under the top plate
 
 
 def upper_floor():
@@ -262,7 +261,9 @@ def upper_floor():
     for i, (x, y) in enumerate(COLUMNS_DIV_B):
         out.append(_named(Pos(x, y, DIV_TOP) * Cylinder(4.0, DECK_B_Z - DIV_TOP, align=(Align.CENTER, Align.CENTER, Align.MIN)), f"column_A_{i}", BLUE))
     for i, (x, y) in enumerate(COLUMNS_B_TOP):
-        out.append(_named(Pos(x, y, DECK_B_Z + DECK_T) * Cylinder(4.0, TOP_Z - DECK_B_Z - DECK_T, align=(Align.CENTER, Align.CENTER, Align.MIN)), f"column_B_{i}", BLUE))
+        zc1 = TOP_Z - HAT_MAGNET[1]
+        out.append(_named(Pos(x, y, DECK_B_Z + DECK_T) * Cylinder(4.0, zc1 - DECK_B_Z - DECK_T, align=(Align.CENTER, Align.CENTER, Align.MIN)), f"column_B_{i}", BLUE))
+        out.append(_named(Pos(x, y, zc1) * Cylinder(HAT_MAGNET[0] / 2, HAT_MAGNET[1], align=(Align.CENTER, Align.CENTER, Align.MIN)), f"hat_magnet_{i}", Color(0.6, 0.1, 0.1)))
     za = DIV_TOP
     bx, by, bz = BATTERY
     out.append(_named(_box(-80, -80 + bx, -by / 2, by / 2, za, za + bz), "battery_6s_1100", Color(0.95, 0.85, 0.2)))
@@ -289,7 +290,7 @@ def robot_envelopes(kick_dx=0.0, chip_dx=0.0):
         ch += wheel_module(i, a)
     ch += kicker(kick_dx, chip_dx)
     ch += dribbler()
-    ch += escs(list(ch))
+    ch += escs()
     sensors = optical_sensors(list(ch))
     lx, ly = PMW["lens"]
     for sen in sensors:
@@ -298,6 +299,29 @@ def robot_envelopes(kick_dx=0.0, chip_dx=0.0):
     ch += sensors
     ch += upper_floor()
     return ch
+
+
+def ball_coverage(children):
+    """Fraction of the ball diameter inside the robot's top-view convex hull (rule: at most 20%), from the bbox corners
+    of every part (conservative). Returns (coverage, hull x at y=0)."""
+    pts = sorted({(round(x, 3), round(y, 3)) for c in children if c.label != "ball"
+                  for bb in [c.bounding_box()] for x in (bb.min.X, bb.max.X) for y in (bb.min.Y, bb.max.Y)})
+
+    def half(ps):
+        h = []
+        for p in ps:
+            while len(h) >= 2 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0:
+                h.pop()
+            h.append(p)
+        return h
+
+    hull = half(pts)[:-1] + half(pts[::-1])[:-1]
+    xs = []
+    for (x0, y0), (x1, y1) in zip(hull, hull[1:] + hull[:1]):
+        if min(y0, y1) <= 0 <= max(y0, y1) and y0 != y1:
+            xs.append(x0 + (x1 - x0) * (0 - y0) / (y1 - y0))
+    front = max(xs)
+    return (front - (k.BALL_X - k.BALL_R)) / k.BALL_DIAMETER, front
 
 
 ALLOWED = {frozenset(p) for p in [("bobbin_chip", "coil_chip"), ("bobbin_kick", "coil_kick")]
@@ -329,19 +353,36 @@ def real_models():
     motor = _load("imports/vendor/df45m024053-a2.step", drop=("Kabel",))  # the cable stub is flexible
     m1404 = _load("imports/vendor/1404/1404 motor.step")
     rock = _load("imports/vendor/radxa/rock4d.stp")
+    e = esc_c.esc(with_stlink=False)
+    eb = e.bounding_box()
+    e_to_env = Pos(-(eb.min.X + eb.max.X) / 2, -(eb.min.Y + eb.max.Y) / 2, -eb.max.Z)  # center it, top face at Z=0
     out = []
     for i, a in enumerate(ANGLES):
         w = Rot(Z=a) * Pos(R_WHEEL, 0, AXIS_Z) * Rot(Z=-90) * Pos(0, WHEEL_W / 2, 0) * wheel
         w.label = f"wheel_{i}"
         m = Rot(Z=a) * Pos(R_FLANGE, 0, AXIS_Z) * Rot(Y=90) * Pos(0, 0, -DF45M_STEP_FLANGE_Z) * Rot(Z=180 if TAB_FLIP[i] else 0) * motor
         m.label = f"motor_{i}"
-        out += [w, m]
-    d = Pos(k.BAR_X, Y_1404_BASE, k.BAR_Z) * Rot(X=90) * Pos(0, 0, 0.13) * m1404
+        # ESC: width radial, length tangential, motor pads (+Y in esc.py) toward the motor's cable tab
+        ec = instance(e, Rot(Z=a) * Pos(ESC_R0 + ESC_W / 2, 0, ESC_Z1) * Rot(Z=0 if TAB_FLIP[i] else 180) * e_to_env)
+        ec.label = f"esc_{i}"
+        out += [w, m, ec]
+    d = Pos(M1404_X, Y_1404_BASE, k.BAR_Z) * Rot(X=90) * Pos(0, 0, 0.13) * m1404
     d.label = "dribbler_motor_1404"
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
     r = Pos(10 - mx0, -(my0 + my1) / 2, DECK_B_Z + DECK_T + 5 - mz0) * rock
     r.label = "radxa_rock4d"
-    return out + [d, r]
+    x0 = k.ear_x()[0] + k.EAR_W + 1.0
+    ed = instance(e, Pos(x0 + ESC_L / 2, 0, ESC_Z1) * Rot(Z=90) * e_to_env)
+    ed.label = "esc_dribbler"
+    return out + [d, r, ed]
+
+
+def _flat(shape):
+    """Copy of a vendor model as one flat compound of its solids in global coordinates. Nested vendor trees placed with
+    `loc * shape` came out in the STEP with every sibling copy under each part (Fusion showed 4 motors per motor)."""
+    f = Compound(shape.solids())
+    f.label, f.color = shape.label, next((lf.color for lf in shape.leaves if lf.color is not None), GREY)
+    return f
 
 
 def check_envelopes_match(envs, reals, tol=0.6):
@@ -379,6 +420,9 @@ if __name__ == "__main__":
     check_robot_envelope(Compound(children=robot_envelopes()))
     print("envelope 180 x 150: ok")
     print("interferences at rest:", interferences(env) or "none")
+    cov, front = ball_coverage(env)
+    print(f"ball coverage {cov:.1%} (hull front x {front:.2f})")
+    assert cov <= 0.20, "ball coverage over 20%"
     for kdx, cdx in ((k.STROKE, 0.0), (0.0, k.STROKE_CHIP)):
         print(f"kick {kdx} / chip {cdx} out:", interferences(robot_envelopes(kdx, cdx)) or "none")
     W, X, Y, Z = center_of_mass(env)
@@ -387,6 +431,7 @@ if __name__ == "__main__":
     check_envelopes_match(env, reals)
     print("real models inside their envelopes: ok")
     swap = {r.label for r in reals}
+    reals = [_flat(r) for r in reals]
     final = [c for c in robot_envelopes() if c.label not in swap] + reals
     ball = Pos(k.BALL_X, 0, k.BALL_R) * Sphere(k.BALL_R)
     ball.label, ball.color = "ball", Color(1.0, 0.5, 0.0)

@@ -196,9 +196,11 @@ def chip_wedge(dx: float = 0.0) -> Part:
     z1 = CHIP_AXIS_Z + PLUNGER_T / 2
     # face line through the contact point: x + z = CHIP_CONTACT_X + CHIP_CONTACT_Z (for 45 deg)
     c = CHIP_CONTACT_X + CHIP_CONTACT_Z
-    big = _box(x_back, c - WEDGE_Z0 + 1, -WEDGE_W / 2, WEDGE_W / 2, WEDGE_Z0, z1)
+    # front cut at FRONT_X: the toe under the ball would otherwise reach x 75 and count in the 20% ball coverage
+    big = _box(x_back, min(c - WEDGE_Z0 + 1, FRONT_X), -WEDGE_W / 2, WEDGE_W / 2, WEDGE_Z0, z1)
     cut = Pos(c, 0, 0) * Rot(Y=45) * Box(100, 100, 100, align=(Align.CENTER, Align.CENTER, Align.MIN))  # half-space x + z > c
     w = big - cut
+    assert FRONT_X - c < CHIP_CONTACT_Z - 1.0  # the cut leaves at least 1 mm of 45 deg face below the contact point
     return Pos(dx, 0, 0) * w
 
 
