@@ -84,8 +84,10 @@ CAP_D, CAP_L = 30.0, 35.0  # Chemi-Con ESMQ 1500 uF 200 V, 30 x 35, two, lying
 KICKER_BOARD = (70.0, 100.0, 1.6, 12.0)  # x, y, PCB, tallest part: adapted A-Team board outline (target)
 POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 33: back edge (CAN side) at x 38.5, long side along y
 POWER_STANDOFF = 5.5  # copper side down; the buck inductor (4.5) hangs under it
-BRIDGE_XY = (9.5, 48.0)  # pequi-ssl/placas/can_bridge on deck B beside the ROCK 4D, copper side down
-BRIDGE_STANDOFF = 3.0
+# pequi-ssl/placas/can_bridge: mini-hat on the ROCK 4D header (2x6 socket over pins 17-28), copper side up.
+# Its KiCad origin in the ROCK 4D STEP frame (can_bridge.py X0, Y0); hat PCB bottom = header plastic (2.5) + socket (8.5)
+HAT_ORIGIN_STEP = (-35.93, -6.27)
+HAT_Z_STEP = 1.2 + 2.5 + 8.5  # ROCK 4D PCB top is STEP z 1.2
 ELRS = (26.0, 16.0, 6.0)  # assumed receiver; antenna not modeled
 ROCK4D_STEP_BB = ((-20.80, -49.54, -3.50), (38.46, 38.24, 17.46))  # STEP bbox: board along Y
 
@@ -264,6 +266,17 @@ COLUMNS_B_TOP = [(-60, -58), (-60, 58), (40, -55), (40, 55)]
 HAT_MAGNET = (8.0, 3.0)  # N52 disc in each top column; its mate (magnet or steel washer) glued under the top plate
 
 
+def _rock_to_robot():
+    (mx0, my0, mz0), (mx1, my1, _) = ROCK4D_STEP_BB
+    return Pos(10 - mx0, -(my0 + my1) / 2, DECK_B_Z + DECK_T + 5 - mz0)
+
+
+def can_hat(without=()):
+    """KiCad frame -> STEP frame of the ROCK 4D: Rot(X=180) flips y (KiCad y down) and puts the socket (B side) below."""
+    hx, hy = HAT_ORIGIN_STEP
+    return Compound((_rock_to_robot() * Pos(hx, hy, HAT_Z_STEP + pq.PCB_T) * Rot(X=180) * pq.board("can_bridge", without)).solids())
+
+
 def upper_floor():
     out = [_plate(DECK_B_Z, DECK_T, "deck_B"), _plate(TOP_Z, TOP_T, "top_plate", wheel_cuts=False)]
     for i, (x, y) in enumerate(COLUMNS_DIV_B):
@@ -287,7 +300,7 @@ def upper_floor():
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
     out.append(_named(_box(10, 10 + (mx1 - mx0), -(my1 - my0) / 2, (my1 - my0) / 2, zb + 5, zb + 5 + (mz1 - mz0)), "radxa_rock4d", Color(0.1, 0.1, 0.1)))
     out.append(_named(_box(-40, -40 + ELRS[0], 58, 58 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
-    out.append(_named(Compound((Pos(*BRIDGE_XY, zb + BRIDGE_STANDOFF) * pq.board("can_bridge")).solids()), "can_bridge", Color(0.1, 0.4, 0.1)))
+    out.append(_named(can_hat(), "can_bridge", Color(0.1, 0.4, 0.1)))
     shell = Pos(Z=SHELL_Z0) * (Cylinder(SHELL_R, TOP_Z + TOP_T - SHELL_Z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
                                - Cylinder(SHELL_R - SHELL_T, 300, align=(Align.CENTER, Align.CENTER, Align.MIN)))
     shell -= Pos(k.FRONT_X, -100, 0) * Box(50, 200, 300, align=(Align.MIN, Align.MIN, Align.MIN))
@@ -336,7 +349,8 @@ def ball_coverage(children):
 
 
 ALLOWED = {frozenset(p) for p in [("bobbin_chip", "coil_chip"), ("bobbin_kick", "coil_kick")]
-           + [(f"wheel_{i}", f"motor_{i}") for i in range(4)]}  # motor shaft through the wheel hub
+           + [(f"wheel_{i}", f"motor_{i}") for i in range(4)]  # motor shaft through the wheel hub
+           + [("radxa_rock4d", "can_bridge")]}  # hat plugged on the header: checked against the real model instead
 
 
 def interferences(children, tol=1e-2):
@@ -380,7 +394,7 @@ def real_models():
     d = Pos(M1404_X, Y_1404_BASE, k.BAR_Z) * Rot(X=90) * Pos(0, 0, 0.13) * m1404
     d.label = "dribbler_motor_1404"
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
-    r = Pos(10 - mx0, -(my0 + my1) / 2, DECK_B_Z + DECK_T + 5 - mz0) * rock
+    r = _rock_to_robot() * rock
     r.label = "radxa_rock4d"
     x0 = k.ear_x()[0] + k.EAR_W + 1.0
     ed = instance(e, Pos(x0 + ESC_L / 2, 0, ESC_Z1) * Rot(Z=90) * e_to_env)
@@ -441,6 +455,16 @@ if __name__ == "__main__":
     reals = real_models()
     check_envelopes_match(env, reals)
     print("real models inside their envelopes: ok")
+    # CAN hat on the ROCK 4D: nothing but the socket may touch the real board, and it must clear a stick-on heatsink
+    # on the SoC up to 25 x 25 mm (SoC centre at the STEP origin, top at z 2.4)
+    rock = next(r for r in reals if r.label == "radxa_rock4d")
+    hat, hb = can_hat(without=("J1",)), can_hat(without=("J1",)).bounding_box()
+    near = [s for s in rock.solids() if s.bounding_box().overlaps(hb)]
+    vol = lambda a, b: getattr(a & b, "volume", 0.0)  # noqa: E731  (an empty intersection is None)
+    hit = sum(vol(hat, s) for s in near)
+    sink = _rock_to_robot() * Pos(0, 0, 2.4) * Box(25, 25, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    print(f"CAN hat vs ROCK 4D (all but the socket): {hit:.2f} mm3; vs 25 x 25 heatsink: {vol(can_hat(), sink):.2f} mm3")
+    assert hit < 0.01 and vol(can_hat(), sink) < 0.01
     swap = {r.label for r in reals}
     reals = [_flat(r) for r in reals]
     final = [c for c in robot_envelopes() if c.label not in swap] + reals

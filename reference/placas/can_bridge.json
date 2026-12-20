@@ -1,116 +1,80 @@
 {
  "board": "can_bridge",
  "size": [
-  24.1,
-  18.1
+  22.899999,
+  15.14
  ],
  "parts": [
-  {
-   "ref": "U1",
-   "value": "SN65HVD230",
-   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
-   "side": "F",
-   "box": [
-    6.255,
-    6.255,
-    13.745,
-    11.745
-   ]
-  },
-  {
-   "ref": "H2",
-   "value": "MountingHole_2.2mm_M2",
-   "footprint": "MountingHole_2.2mm_M2",
-   "side": "F",
-   "box": [
-    18.702488,
-    13.103745,
-    23.694999,
-    18.096254
-   ]
-  },
   {
    "ref": "C1",
    "value": "100nF",
    "footprint": "C_0805_2012Metric",
    "side": "F",
    "box": [
-    4.175,
-    7.255,
-    6.225,
-    10.745
+    13.575,
+    5.955,
+    15.625,
+    9.445
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "SN65HVD230",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "side": "F",
+   "box": [
+    6.105,
+    4.955,
+    13.595,
+    10.445
+   ]
+  },
+  {
+   "ref": "JCL",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    2.754999,
+    4.335,
+    6.044999,
+    7.265
+   ]
+  },
+  {
+   "ref": "JCH",
+   "value": "CANH",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    2.754999,
+    8.135,
+    6.044999,
+    11.065
    ]
   },
   {
    "ref": "R1",
    "value": "120R",
-   "footprint": "R_1206_3216Metric",
+   "footprint": "R_0805_2012Metric",
    "side": "F",
    "box": [
-    14.825,
-    7.925,
-    17.175,
-    12.575
-   ]
-  },
-  {
-   "ref": "JP1",
-   "value": "TERM",
-   "footprint": "SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
-   "side": "F",
-   "box": [
-    14.705,
-    4.605,
-    17.295,
-    7.995
-   ]
-  },
-  {
-   "ref": "H3",
-   "value": "MountingHole_2.2mm_M2",
-   "footprint": "MountingHole_2.2mm_M2",
-   "side": "F",
-   "box": [
-    6.502488,
-    -0.096254,
-    11.494999,
-    4.896254
-   ]
-  },
-  {
-   "ref": "H1",
-   "value": "MountingHole_2.2mm_M2",
-   "footprint": "MountingHole_2.2mm_M2",
-   "side": "F",
-   "box": [
-    3.502488,
-    13.103745,
-    8.494999,
-    18.096254
-   ]
-  },
-  {
-   "ref": "J2",
-   "value": "CAN",
-   "footprint": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-   "side": "B",
-   "box": [
-    18.605,
-    4.755,
-    25.445,
-    13.245
+    0.755,
+    5.975,
+    2.745,
+    9.425
    ]
   },
   {
    "ref": "J1",
-   "value": "ROCK4D",
-   "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+   "value": "ROCK4D 17-28",
+   "footprint": "PinSocket_2x06_P2.54mm_Vertical",
    "side": "B",
    "box": [
-    0.185,
-    3.375,
-    3.815,
-    14.625
+    16.385,
+    -0.545001,
+    22.555,
+    15.784999
    ]
   }
  ]

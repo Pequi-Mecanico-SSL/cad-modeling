@@ -18,18 +18,6 @@
    ]
   },
   {
-   "ref": "H1",
-   "value": "MountingHole_2.2mm_M2",
-   "footprint": "MountingHole_2.2mm_M2",
-   "side": "F",
-   "box": [
-    0.502488,
-    14.903745,
-    5.494999,
-    19.896254
-   ]
-  },
-  {
    "ref": "J4",
    "value": "GND",
    "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
@@ -54,6 +42,18 @@
    ]
   },
   {
+   "ref": "C1",
+   "value": "100nF",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    9.975,
+    7.605,
+    12.025,
+    11.095
+   ]
+  },
+  {
    "ref": "J5",
    "value": "3V3",
    "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
@@ -63,18 +63,6 @@
     11.78375,
     15.294998,
     14.376249
-   ]
-  },
-  {
-   "ref": "H2",
-   "value": "MountingHole_2.2mm_M2",
-   "footprint": "MountingHole_2.2mm_M2",
-   "side": "F",
-   "box": [
-    13.502488,
-    14.903745,
-    18.494999,
-    19.896254
    ]
   },
   {
@@ -102,15 +90,27 @@
    ]
   },
   {
-   "ref": "C1",
-   "value": "100nF",
-   "footprint": "C_0805_2012Metric",
+   "ref": "H1",
+   "value": "MountingHole_2.2mm_M2",
+   "footprint": "MountingHole_2.2mm_M2",
    "side": "F",
    "box": [
-    9.975,
-    7.605,
-    12.025,
-    11.095
+    0.502488,
+    14.903745,
+    5.494999,
+    19.896254
+   ]
+  },
+  {
+   "ref": "H2",
+   "value": "MountingHole_2.2mm_M2",
+   "footprint": "MountingHole_2.2mm_M2",
+   "side": "F",
+   "box": [
+    13.502488,
+    14.903745,
+    18.494999,
+    19.896254
    ]
   }
  ]
