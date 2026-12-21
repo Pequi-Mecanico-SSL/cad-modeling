@@ -6,327 +6,51 @@
  ],
  "parts": [
   {
-   "ref": "CHUTE-",
-   "value": "CHUTE-",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    -0.145,
-    20.675,
-    4.145,
-    24.525
-   ]
-  },
-  {
-   "ref": "U1",
-   "value": "LMR51430XDDCR",
-   "footprint": "SOT-23-6",
-   "side": "F",
-   "box": [
-    58.705,
-    13.055,
-    62.895,
-    16.545
-   ]
-  },
-  {
-   "ref": "JV1",
-   "value": "R0+",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    4.855,
-    17.475,
-    9.145,
-    21.325
-   ]
-  },
-  {
-   "ref": "C3",
-   "value": "4.7uF 50V X7R",
-   "footprint": "C_1206_3216Metric",
-   "side": "F",
-   "box": [
-    68.205,
-    12.455,
-    70.595,
-    17.145
-   ]
-  },
-  {
-   "ref": "J0V",
-   "value": "GND ROCK4D",
-   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
-   "side": "F",
-   "box": [
-    69.155,
-    26.775,
-    72.845,
-    30.025
-   ]
-  },
-  {
-   "ref": "JH3",
-   "value": "CANH",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    34.655,
-    1.935,
-    37.945,
-    4.865
-   ]
-  },
-  {
-   "ref": "JV4",
-   "value": "R3+",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    38.555,
-    17.475,
-    42.845,
-    21.325
-   ]
-  },
-  {
-   "ref": "C6",
-   "value": "22uF 25V X7R",
-   "footprint": "C_1206_3216Metric",
-   "side": "F",
-   "box": [
-    76.204999,
-    22.055,
-    78.594999,
-    26.745
-   ]
-  },
-  {
-   "ref": "JL3",
-   "value": "CANL",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    31.355,
-    1.935,
-    34.645,
-    4.865
-   ]
-  },
-  {
-   "ref": "CHUTE+",
-   "value": "CHUTE+",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    -0.145,
-    6.975,
-    4.145,
-    10.825
-   ]
-  },
-  {
-   "ref": "JG4",
-   "value": "R3-",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    42.955,
-    17.475,
-    47.245,
-    21.325
-   ]
-  },
-  {
-   "ref": "JL2",
-   "value": "CANL",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    16.855,
-    1.935,
-    20.145,
-    4.865
-   ]
-  },
-  {
-   "ref": "JL1",
-   "value": "CANL",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    7.255,
-    1.935,
-    10.545,
-    4.865
-   ]
-  },
-  {
-   "ref": "JV5",
-   "value": "DR+",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    48.155,
-    17.475,
-    52.445,
-    21.325
-   ]
-  },
-  {
-   "ref": "J5V",
-   "value": "5V ROCK4D",
-   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
-   "side": "F",
-   "box": [
-    69.155,
-    22.975,
-    72.845,
-    26.225
-   ]
-  },
-  {
-   "ref": "JG3",
-   "value": "R2-",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    33.355,
-    17.475,
-    37.645,
-    21.325
-   ]
-  },
-  {
-   "ref": "JCL",
-   "value": "CANL hat",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    72.355,
-    1.935,
-    75.645,
-    4.865
-   ]
-  },
-  {
-   "ref": "R2",
-   "value": "13.7k",
+   "ref": "R1",
+   "value": "82k",
    "footprint": "R_0805_2012Metric",
    "side": "F",
    "box": [
-    57.405,
-    21.075,
-    59.395,
-    24.525
-   ]
-  },
-  {
-   "ref": "JG5",
-   "value": "DR-",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    52.554999,
-    17.475,
-    56.844999,
-    21.325
-   ]
-  },
-  {
-   "ref": "JG1",
-   "value": "R0-",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    9.255,
-    17.475,
-    13.545,
-    21.325
-   ]
-  },
-  {
-   "ref": "R1",
-   "value": "100k",
-   "footprint": "R_1206_3216Metric",
-   "side": "F",
-   "box": [
-    64.475,
-    20.225,
-    69.125,
-    22.575
-   ]
-  },
-  {
-   "ref": "JH5",
-   "value": "CANH",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    53.855,
-    1.935,
-    57.145,
-    4.865
-   ]
-  },
-  {
-   "ref": "JV2",
-   "value": "R1+",
-   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
-   "side": "F",
-   "box": [
-    14.455,
-    17.475,
-    18.745,
-    21.325
-   ]
-  },
-  {
-   "ref": "C1",
-   "value": "100nF 50V",
-   "footprint": "C_1206_3216Metric",
-   "side": "F",
-   "box": [
-    63.005,
-    12.455,
-    65.395,
-    17.145
+    65.075,
+    20.405,
+    68.525,
+    22.395
    ]
   },
   {
    "ref": "R3",
    "value": "120R",
-   "footprint": "R_1206_3216Metric",
+   "footprint": "R_0805_2012Metric",
    "side": "F",
    "box": [
-    0.825,
-    1.075,
-    3.175,
-    5.725
+    1.005,
+    1.675,
+    2.995,
+    5.125
    ]
   },
   {
-   "ref": "C5",
-   "value": "22uF 25V X7R",
-   "footprint": "C_1206_3216Metric",
+   "ref": "PTC5",
+   "value": "MF-R500 30V 5A",
+   "footprint": "Fuse_Bourns_MF-RG500",
    "side": "F",
    "box": [
-    73.605,
-    22.055,
-    75.995,
-    26.745
+    49.105,
+    6.955,
+    52.695,
+    17.945
    ]
   },
   {
-   "ref": "JCH",
-   "value": "CANH hat",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "ref": "JV3",
+   "value": "R2+",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
    "side": "F",
    "box": [
-    75.655,
-    1.935,
-    78.945,
-    4.865
+    28.955,
+    18.075,
+    33.245,
+    21.925
    ]
   },
   {
@@ -342,75 +66,195 @@
    ]
   },
   {
-   "ref": "JH2",
+   "ref": "C3",
+   "value": "4.7uF 50V X7R",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    68.205,
+    12.455,
+    70.595,
+    17.145
+   ]
+  },
+  {
+   "ref": "CHUTE+",
+   "value": "CHUTE+",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    -0.145,
+    6.975,
+    4.145,
+    10.825
+   ]
+  },
+  {
+   "ref": "JV1",
+   "value": "R0+",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    4.855,
+    18.075,
+    9.145,
+    21.925
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "100nF 50V",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    63.005,
+    12.455,
+    65.395,
+    17.145
+   ]
+  },
+  {
+   "ref": "JH1",
    "value": "CANH",
    "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
    "side": "F",
    "box": [
-    20.154999,
+    10.555,
     1.935,
-    23.444999,
+    13.845,
     4.865
    ]
   },
   {
-   "ref": "JV3",
-   "value": "R2+",
+   "ref": "JG5",
+   "value": "DR-",
    "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
    "side": "F",
    "box": [
-    28.955,
-    17.475,
-    33.245,
-    21.325
+    52.554999,
+    18.075,
+    56.844999,
+    21.925
    ]
   },
   {
-   "ref": "JL5",
-   "value": "CANL",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    50.554999,
-    1.935,
-    53.844999,
-    4.865
-   ]
-  },
-  {
-   "ref": "JH4",
-   "value": "CANH",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    44.255,
-    1.935,
-    47.545,
-    4.865
-   ]
-  },
-  {
-   "ref": "JG2",
-   "value": "R1-",
+   "ref": "JV5",
+   "value": "DR+",
    "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
    "side": "F",
    "box": [
-    18.855,
-    17.475,
-    23.145,
-    21.325
+    48.155,
+    18.075,
+    52.445,
+    21.925
    ]
   },
   {
-   "ref": "JL4",
-   "value": "CANL",
+   "ref": "JV2",
+   "value": "R1+",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    14.455,
+    18.075,
+    18.745,
+    21.925
+   ]
+  },
+  {
+   "ref": "R2",
+   "value": "11k",
+   "footprint": "R_0805_2012Metric",
+   "side": "F",
+   "box": [
+    57.405,
+    21.075,
+    59.395,
+    24.525
+   ]
+  },
+  {
+   "ref": "PTC2",
+   "value": "MF-R500 30V 5A",
+   "footprint": "Fuse_Bourns_MF-RG500",
+   "side": "F",
+   "box": [
+    15.405,
+    6.955,
+    18.995,
+    17.945
+   ]
+  },
+  {
+   "ref": "JCH",
+   "value": "CANH hat",
    "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
    "side": "F",
    "box": [
-    40.955,
+    75.655,
     1.935,
-    44.245,
+    78.945,
     4.865
+   ]
+  },
+  {
+   "ref": "PTC3",
+   "value": "MF-R500 30V 5A",
+   "footprint": "Fuse_Bourns_MF-RG500",
+   "side": "F",
+   "box": [
+    29.905,
+    6.955,
+    33.495,
+    17.945
+   ]
+  },
+  {
+   "ref": "C6",
+   "value": "22uF 25V X5R",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    76.204999,
+    22.055,
+    78.594999,
+    26.745
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "LMR51430XDDCR",
+   "footprint": "SOT-23-6",
+   "side": "F",
+   "box": [
+    58.705,
+    13.055,
+    62.895,
+    16.545
+   ]
+  },
+  {
+   "ref": "C5",
+   "value": "22uF 25V X5R",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    73.605,
+    22.055,
+    75.995,
+    26.745
+   ]
+  },
+  {
+   "ref": "PTC4",
+   "value": "MF-R500 30V 5A",
+   "footprint": "Fuse_Bourns_MF-RG500",
+   "side": "F",
+   "box": [
+    39.505,
+    6.955,
+    43.095,
+    17.945
    ]
   },
   {
@@ -426,26 +270,134 @@
    ]
   },
   {
-   "ref": "L1",
-   "value": "6.8uH 5A sat",
-   "footprint": "L_7.3x7.3_H4.5",
+   "ref": "C4",
+   "value": "100nF CBOOT",
+   "footprint": "C_1206_3216Metric",
    "side": "F",
    "box": [
-    70.755,
-    10.855,
-    79.245,
-    18.745
+    64.455,
+    17.605,
+    69.145,
+    19.995
    ]
   },
   {
-   "ref": "JH1",
+   "ref": "CHUTE-",
+   "value": "CHUTE-",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    -0.145,
+    20.675,
+    4.145,
+    24.525
+   ]
+  },
+  {
+   "ref": "JV4",
+   "value": "R3+",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    38.555,
+    18.075,
+    42.845,
+    21.925
+   ]
+  },
+  {
+   "ref": "JG4",
+   "value": "R3-",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    42.955,
+    18.075,
+    47.245,
+    21.925
+   ]
+  },
+  {
+   "ref": "JH3",
    "value": "CANH",
    "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
    "side": "F",
    "box": [
-    10.555,
+    34.655,
     1.935,
-    13.845,
+    37.945,
+    4.865
+   ]
+  },
+  {
+   "ref": "JL5",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    50.554999,
+    1.935,
+    53.844999,
+    4.865
+   ]
+  },
+  {
+   "ref": "J5V",
+   "value": "5V ROCK4D",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    69.155,
+    22.975,
+    72.845,
+    26.225
+   ]
+  },
+  {
+   "ref": "JG2",
+   "value": "R1-",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    18.855,
+    18.075,
+    23.145,
+    21.925
+   ]
+  },
+  {
+   "ref": "PTC1",
+   "value": "MF-R500 30V 5A",
+   "footprint": "Fuse_Bourns_MF-RG500",
+   "side": "F",
+   "box": [
+    5.805,
+    6.955,
+    9.395,
+    17.945
+   ]
+  },
+  {
+   "ref": "JG3",
+   "value": "R2-",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
+   "box": [
+    33.355,
+    18.075,
+    37.645,
+    21.925
+   ]
+  },
+  {
+   "ref": "JL2",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    16.855,
+    1.935,
+    20.145,
     4.865
    ]
   },
@@ -462,76 +414,142 @@
    ]
   },
   {
-   "ref": "C4",
-   "value": "100nF CBOOT",
-   "footprint": "C_1206_3216Metric",
+   "ref": "JL3",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
    "side": "F",
    "box": [
-    64.455,
-    17.605,
-    69.145,
-    19.995
+    31.355,
+    1.935,
+    34.645,
+    4.865
    ]
   },
   {
-   "ref": "PTC4",
-   "value": "MF-R500 30V 5A",
-   "footprint": "Fuse_Bourns_MF-RG500",
-   "side": "B",
+   "ref": "JL4",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
    "box": [
-    38.305,
-    6.955,
-    41.895,
-    17.945
+    40.955,
+    1.935,
+    44.245,
+    4.865
    ]
   },
   {
-   "ref": "PTC5",
-   "value": "MF-R500 30V 5A",
-   "footprint": "Fuse_Bourns_MF-RG500",
-   "side": "B",
+   "ref": "JCL",
+   "value": "CANL hat",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
    "box": [
-    47.905,
-    6.955,
-    51.495,
-    17.945
+    72.355,
+    1.935,
+    75.645,
+    4.865
    ]
   },
   {
-   "ref": "PTC1",
-   "value": "MF-R500 30V 5A",
-   "footprint": "Fuse_Bourns_MF-RG500",
-   "side": "B",
+   "ref": "JL1",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
    "box": [
-    4.605,
-    6.955,
-    8.195,
-    17.945
+    7.255,
+    1.935,
+    10.545,
+    4.865
    ]
   },
   {
-   "ref": "PTC3",
-   "value": "MF-R500 30V 5A",
-   "footprint": "Fuse_Bourns_MF-RG500",
-   "side": "B",
+   "ref": "JH2",
+   "value": "CANH",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
    "box": [
-    28.705,
-    6.955,
-    32.295,
-    17.945
+    20.154999,
+    1.935,
+    23.444999,
+    4.865
    ]
   },
   {
-   "ref": "PTC2",
-   "value": "MF-R500 30V 5A",
-   "footprint": "Fuse_Bourns_MF-RG500",
-   "side": "B",
+   "ref": "JG1",
+   "value": "R0-",
+   "footprint": "SolderWire-1sqmm_1x01_D1.4mm_OD2.7mm",
+   "side": "F",
    "box": [
-    14.205,
-    6.955,
-    17.795,
-    17.945
+    9.255,
+    18.075,
+    13.545,
+    21.925
+   ]
+  },
+  {
+   "ref": "JH4",
+   "value": "CANH",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    44.255,
+    1.935,
+    47.545,
+    4.865
+   ]
+  },
+  {
+   "ref": "JH5",
+   "value": "CANH",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    53.855,
+    1.935,
+    57.145,
+    4.865
+   ]
+  },
+  {
+   "ref": "L1",
+   "value": "6.8uH 5A sat",
+   "footprint": "L_7.3x7.3_H4.5",
+   "side": "F",
+   "box": [
+    70.755,
+    10.855,
+    79.245,
+    18.745
+   ]
+  },
+  {
+   "ref": "J0V",
+   "value": "GND ROCK4D",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    69.155,
+    26.775,
+    72.845,
+    30.025
    ]
   }
+ ],
+ "outline": [
+  [
+   80.0,
+   30.4
+  ],
+  [
+   0.0,
+   30.4
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   80.0,
+   0.0
+  ]
  ]
 }

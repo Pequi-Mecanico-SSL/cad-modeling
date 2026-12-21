@@ -1,0 +1,131 @@
+{
+ "board": "hat",
+ "size": [
+  41.6,
+  42.77
+ ],
+ "parts": [
+  {
+   "ref": "C1",
+   "value": "100nF",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    18.875,
+    11.255,
+    20.925,
+    14.745
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "SN65HVD230DR",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "side": "F",
+   "box": [
+    21.255,
+    10.255,
+    28.745,
+    15.745
+   ]
+  },
+  {
+   "ref": "IMU",
+   "value": "MinIMU-9 v5",
+   "footprint": "MinIMU-9 v5",
+   "side": "F",
+   "box": [
+    25.955,
+    22.555,
+    38.745,
+    38.345
+   ]
+  },
+  {
+   "ref": "JCH",
+   "value": "CANH",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    33.855,
+    9.535,
+    37.145,
+    12.465
+   ]
+  },
+  {
+   "ref": "JCL",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    33.855,
+    13.135,
+    37.145,
+    16.065
+   ]
+  },
+  {
+   "ref": "R1",
+   "value": "120R",
+   "footprint": "R_0805_2012Metric",
+   "side": "F",
+   "box": [
+    29.505,
+    11.275,
+    31.495,
+    14.725
+   ]
+  },
+  {
+   "ref": "J2",
+   "value": "2x14 90\u00b0 Dupont",
+   "footprint": "PinHeader_2x14_P2.54mm_Horizontal",
+   "side": "F",
+   "box": [
+    -6.535,
+    2.655,
+    8.415,
+    39.315
+   ]
+  },
+  {
+   "ref": "J1",
+   "value": "2x14 f\u00eamea",
+   "footprint": "PinSocket_2x14_P2.54mm_Vertical",
+   "side": "B",
+   "box": [
+    8.954999,
+    -0.275,
+    15.124999,
+    36.375
+   ]
+  }
+ ],
+ "outline": [
+  [
+   15.4,
+   8.0
+  ],
+  [
+   41.5,
+   8.0
+  ],
+  [
+   41.5,
+   43.0
+  ],
+  [
+   0.0,
+   43.0
+  ],
+  [
+   0.0,
+   0.33
+  ],
+  [
+   15.4,
+   0.33
+  ]
+ ]
+}

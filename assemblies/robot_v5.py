@@ -73,7 +73,11 @@ ESC_PAD = 1.0  # insulating thermal pad between the ESC and the divider
 ESC_R0 = R_MOTOR_BACK - 0.3  # ESC radial start; ends at ESC_R0 + ESC_W, just behind the motor flange
 ESC_Z1 = DIV_Z0 - ESC_PAD
 ESC_Z0 = ESC_Z1 - ESC_T
-PMW = dict(lens=(21.0, 19.0), lens_z=(2.4, 9.8), pcb=(28.0, 21.0), pcb_z=(9.8, 13.4))  # PMW3389 + LM19 lens, assumed
+# pequi-ssl/placas/pmw3389 (PMW3389DM-T3QU + LM19-LSI, datasheet Figure 5): PCB bottom 5.80 over the floor, lens
+# reference plane at Z = 2.4; board frame = KiCad (up="B"), optical centre and mounting holes in that frame
+PMW_OPT, PMW_PCB_Z0, PMW_LENS = (15.54, 10.85), 5.8, (21.15, 18.85, 2.4)
+PMW_HOLES, PMW_BOSS_D = ((25.2, 26.0), (1.8, 24.5)), 3.6  # bosses on the cover for M2 self-tapping screws
+PMW_POCKET_Z = 3.5  # the cover is pocketed under the board (SMD parts face the floor, 0.8 mm board-to-cover gap)
 
 # --- upper floor ---
 DECK_B_Z, DECK_T = 100.0, 3.0
@@ -82,11 +86,12 @@ SHELL_T, SHELL_Z0, SHELL_R = 1.5, 62.0, 89.8
 BATTERY = (78.0, 39.5, 35.0)  # 6S 1100, largest of the CNHL Black V2 / Turnigy Graphene listings
 CAP_D, CAP_L = 30.0, 35.0  # Chemi-Con ESMQ 1500 uF 200 V, 30 x 35, two, lying
 KICKER_BOARD = (70.0, 100.0, 1.6, 12.0)  # x, y, PCB, tallest part: adapted A-Team board outline (target)
-POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 33: back edge (CAN side) at x 38.5, long side along y
-POWER_STANDOFF = 5.5  # copper side down; the buck inductor (4.5) hangs under it
-# pequi-ssl/placas/can_bridge: mini-hat on the ROCK 4D header (2x6 socket over pins 17-28), copper side up.
-# Its KiCad origin in the ROCK 4D STEP frame (can_bridge.py X0, Y0); hat PCB bottom = header plastic (2.5) + socket (8.5)
-HAT_ORIGIN_STEP = (-35.93, -6.27)
+POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 30.4: back edge (CAN side) at x 38.5, long side along y
+POWER_STANDOFF = 3.0  # parts on top (JLC single-side assembly); only solder tails underneath
+# pequi-ssl/placas/hat: ROCK 4D hat (2x14 socket over pins 1-28), parts up, lying over the Wi-Fi/RAM area.
+# Its KiCad origin in the ROCK 4D STEP frame (hat.py X0, Y0); hat PCB bottom = header plastic (2.5) + socket (8.5)
+HAT_ORIGIN_STEP = (-28.5, -6.0)
+HAT_STANDOFF_STEP = (-16.8, -45.54)  # ROCK 4D corner hole next to header pin 1 (Raspberry Pi layout), M2.5 x 11
 HAT_Z_STEP = 1.2 + 2.5 + 8.5  # ROCK 4D PCB top is STEP z 1.2
 ELRS = (26.0, 16.0, 6.0)  # assumed receiver; antenna not modeled
 ROCK4D_STEP_BB = ((-20.80, -49.54, -3.50), (38.46, 38.24, 17.46))  # STEP bbox: board along Y
@@ -232,20 +237,24 @@ def DRIBBLER_ESC_BOX():
 
 
 def pmw(x, y, label):
-    lx, ly = PMW["lens"]
-    px, py = PMW["pcb"]
-    s = _box(x - lx / 2, x + lx / 2, y - ly / 2, y + ly / 2, *PMW["lens_z"]) + _box(x - px / 2, x + px / 2, y - py / 2, y + py / 2, *PMW["pcb_z"])
-    return _named(s, label, Color(0.85, 0.65, 0.1))
+    """One optical sensor board with its optical centre at (x, y): the real board (pmw3389) plus the LM19 lens."""
+    ox, oy = PMW_OPT
+    lx, ly, lz = PMW_LENS
+    b = Pos(x - ox, y - oy, PMW_PCB_Z0) * pq.board("pmw3389")
+    lens = _box(x - lx / 2, x + lx / 2, y - ly / 2, y + ly / 2, lz, PMW_PCB_Z0)
+    return _named(Compound(b.solids() + [lens]), label, Color(0.85, 0.65, 0.1))
 
 
 def optical_sensors(obstacles):
-    """Two PMW3389 on the cover, mirrored in Y, as far apart as they fit (better rotation estimate)."""
+    """Two PMW3389 boards on the cover, at (x, +y) and (x, -y), as far apart as they fit (better rotation estimate)."""
     obstacles = [o for o in obstacles if o.label != "bottom_cover"]  # the lens goes through a hole in the cover
+    w, h = pq.size("pmw3389")
+    dx, dy = w / 2 - PMW_OPT[0], h / 2 - PMW_OPT[1]  # board centre from the optical centre
     if "pmw" not in _CACHE:
         best = None
         for y in range(84, 10, -2):
             for x in range(-80, 70, 2):
-                if not _inside_footprint(x, y, 0, PMW["pcb"][0], PMW["pcb"][1]):
+                if not (_inside_footprint(x + dx, y + dy, 0, w, h) and _inside_footprint(x + dx, -y + dy, 0, w, h)):
                     continue
                 a, b = pmw(x, y, "a"), pmw(x, -y, "b")
                 if _overlaps(a, obstacles) or _overlaps(b, obstacles):
@@ -260,7 +269,23 @@ def optical_sensors(obstacles):
     return [pmw(x, y, "optical_sensor_L"), pmw(x, -y, "optical_sensor_R")]
 
 
-# ---------------- upper floor (on the divider) ----------------
+def cover_for_sensors(cover):
+    """Lens windows through the cover, a pocket under each board for its SMD parts, two M2 bosses per board."""
+    x, y = _CACHE["pmw"]
+    w, h = pq.size("pmw3389")
+    lx, ly, _ = PMW_LENS
+    ox, oy = PMW_OPT
+    for yy in (y, -y):
+        x0, y0 = x - ox, yy - oy  # board origin
+        cover -= _box(x - lx / 2 - 0.3, x + lx / 2 + 0.3, yy - ly / 2 - 0.3, yy + ly / 2 + 0.3, 0, 20)
+        cover -= _box(x0 - 0.3, x0 + w + 0.3, y0 - 0.3, y0 + h + 0.3, PMW_POCKET_Z, 20)
+        for hx, hy in PMW_HOLES:
+            boss = Cylinder(PMW_BOSS_D / 2, PMW_PCB_Z0 - PMW_POCKET_Z, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            boss -= Cylinder(0.8, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            cover += Pos(x0 + hx, y0 + hy, PMW_POCKET_Z) * boss
+    return cover
+
+
 COLUMNS_DIV_B = [(-30, -60), (-30, 60), (45, -45), (45, 45), (-84, 0)]
 COLUMNS_B_TOP = [(-60, -58), (-60, 58), (40, -55), (40, 55)]
 HAT_MAGNET = (8.0, 3.0)  # N52 disc in each top column; its mate (magnet or steel washer) glued under the top plate
@@ -272,9 +297,18 @@ def _rock_to_robot():
 
 
 def can_hat(without=()):
-    """KiCad frame -> STEP frame of the ROCK 4D: Rot(X=180) flips y (KiCad y down) and puts the socket (B side) below."""
+    """The hat in the robot: board frame (up="F": x = KiCad x, y = -KiCad y) -> ROCK 4D STEP frame -> robot."""
     hx, hy = HAT_ORIGIN_STEP
-    return Compound((_rock_to_robot() * Pos(hx, hy, HAT_Z_STEP + pq.PCB_T) * Rot(X=180) * pq.board("can_bridge", without)).solids())
+    return Compound((_rock_to_robot() * Pos(hx, hy, HAT_Z_STEP) * pq.board("hat", without, up="F")).solids())
+
+
+def hat_extras():
+    """Dupont plugs on the right-angle connector (14 mm housings past the 6 mm pins) and the M2.5 standoff."""
+    hx, hy = HAT_ORIGIN_STEP
+    plugs = _rock_to_robot() * Pos(hx, hy, HAT_Z_STEP) * _box(-20.6, -6.6, -38.8, -3.2, pq.PCB_T, pq.PCB_T + 5.1)
+    sx, sy = HAT_STANDOFF_STEP
+    post = _rock_to_robot() * Pos(sx, sy, 1.2) * Cylinder(2.5, HAT_Z_STEP - 1.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return [_named(plugs, "hat_plugs", Color(0.1, 0.1, 0.1)), _named(post, "hat_standoff", GREY)]
 
 
 def upper_floor():
@@ -292,7 +326,7 @@ def upper_floor():
         out.append(_named(Pos(20.0, y, za + CAP_D / 2) * Rot(Y=90) * Cylinder(CAP_D / 2, CAP_L), f"capacitor_{i}", Color(0.1, 0.1, 0.4)))
     pw, _ = pq.size("energia")
     # flattened to its solids: booleans on a moved nested compound use the children's unmoved geometry
-    pb = Compound((Pos(POWER_X0, POWER_Y_MID + pw / 2, za + POWER_STANDOFF) * Rot(Z=-90) * pq.board("energia")).solids())
+    pb = Compound((Pos(POWER_X0, POWER_Y_MID - pw / 2, za + POWER_STANDOFF) * Rot(Z=90) * pq.board("energia", up="F")).solids())
     out.append(_named(pb, "power_board", Color(0.1, 0.4, 0.1)))
     zb = DECK_B_Z + DECK_T
     kx, ky, kt, kh = KICKER_BOARD
@@ -300,7 +334,8 @@ def upper_floor():
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
     out.append(_named(_box(10, 10 + (mx1 - mx0), -(my1 - my0) / 2, (my1 - my0) / 2, zb + 5, zb + 5 + (mz1 - mz0)), "radxa_rock4d", Color(0.1, 0.1, 0.1)))
     out.append(_named(_box(-40, -40 + ELRS[0], 58, 58 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
-    out.append(_named(can_hat(), "can_bridge", Color(0.1, 0.4, 0.1)))
+    out.append(_named(can_hat(), "hat_rock4d", Color(0.1, 0.4, 0.1)))
+    out += hat_extras()
     shell = Pos(Z=SHELL_Z0) * (Cylinder(SHELL_R, TOP_Z + TOP_T - SHELL_Z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
                                - Cylinder(SHELL_R - SHELL_T, 300, align=(Align.CENTER, Align.CENTER, Align.MIN)))
     shell -= Pos(k.FRONT_X, -100, 0) * Box(50, 200, 300, align=(Align.MIN, Align.MIN, Align.MIN))
@@ -316,10 +351,7 @@ def robot_envelopes(kick_dx=0.0, chip_dx=0.0):
     ch += dribbler()
     ch += escs()
     sensors = optical_sensors(list(ch))
-    lx, ly = PMW["lens"]
-    for sen in sensors:
-        c = sen.bounding_box().center()
-        ch[0] = _named(ch[0] - _box(c.X - lx / 2 - 0.3, c.X + lx / 2 + 0.3, c.Y - ly / 2 - 0.3, c.Y + ly / 2 + 0.3, 0, 20), "bottom_cover", GREY)
+    ch[0] = _named(cover_for_sensors(ch[0]), "bottom_cover", GREY)
     ch += sensors
     ch += upper_floor()
     return ch
@@ -350,7 +382,8 @@ def ball_coverage(children):
 
 ALLOWED = {frozenset(p) for p in [("bobbin_chip", "coil_chip"), ("bobbin_kick", "coil_kick")]
            + [(f"wheel_{i}", f"motor_{i}") for i in range(4)]  # motor shaft through the wheel hub
-           + [("radxa_rock4d", "can_bridge")]}  # hat plugged on the header: checked against the real model instead
+           + [("radxa_rock4d", "hat_rock4d"), ("radxa_rock4d", "hat_standoff"), ("hat_rock4d", "hat_standoff"),
+              ("radxa_rock4d", "hat_plugs")]}  # hat plugged on the header and on its standoff: checked on the real board
 
 
 def interferences(children, tol=1e-2):
@@ -455,15 +488,15 @@ if __name__ == "__main__":
     reals = real_models()
     check_envelopes_match(env, reals)
     print("real models inside their envelopes: ok")
-    # CAN hat on the ROCK 4D: nothing but the socket may touch the real board, and it must clear a stick-on heatsink
-    # on the SoC up to 25 x 25 mm (SoC centre at the STEP origin, top at z 2.4)
+    # hat on the ROCK 4D: nothing but the socket may touch the real board, and it must clear the Radxa Heatsink 2513
+    # (25 x 25 x 13 mm, fan included) on the SoC (SoC centre at the STEP origin, top at z 2.4)
     rock = next(r for r in reals if r.label == "radxa_rock4d")
     hat, hb = can_hat(without=("J1",)), can_hat(without=("J1",)).bounding_box()
     near = [s for s in rock.solids() if s.bounding_box().overlaps(hb)]
     vol = lambda a, b: getattr(a & b, "volume", 0.0)  # noqa: E731  (an empty intersection is None)
     hit = sum(vol(hat, s) for s in near)
-    sink = _rock_to_robot() * Pos(0, 0, 2.4) * Box(25, 25, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    print(f"CAN hat vs ROCK 4D (all but the socket): {hit:.2f} mm3; vs 25 x 25 heatsink: {vol(can_hat(), sink):.2f} mm3")
+    sink = _rock_to_robot() * Pos(0, 0, 2.4) * Box(25, 25, 13, align=(Align.CENTER, Align.CENTER, Align.MIN))  # Heatsink 2513
+    print(f"hat vs ROCK 4D (all but the socket): {hit:.2f} mm3; vs Heatsink 2513: {vol(can_hat(), sink):.2f} mm3")
     assert hit < 0.01 and vol(can_hat(), sink) < 0.01
     swap = {r.label for r in reals}
     reals = [_flat(r) for r in reals]

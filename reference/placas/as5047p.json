@@ -6,15 +6,15 @@
  ],
  "parts": [
   {
-   "ref": "J3",
-   "value": "CSN",
+   "ref": "J2",
+   "value": "CLK",
    "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
    "side": "F",
    "box": [
     12.702494,
-    6.70375,
+    4.16375,
     15.294998,
-    9.296249
+    6.756249
    ]
   },
   {
@@ -30,39 +30,15 @@
    ]
   },
   {
-   "ref": "J2",
-   "value": "CLK",
-   "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
+   "ref": "U1",
+   "value": "AS5047P",
+   "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
    "side": "F",
    "box": [
-    12.702494,
-    4.16375,
-    15.294998,
-    6.756249
-   ]
-  },
-  {
-   "ref": "C1",
-   "value": "100nF",
-   "footprint": "C_0805_2012Metric",
-   "side": "F",
-   "box": [
-    9.975,
-    7.605,
-    12.025,
-    11.095
-   ]
-  },
-  {
-   "ref": "J5",
-   "value": "3V3",
-   "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
-   "side": "F",
-   "box": [
-    12.702494,
-    11.78375,
-    15.294998,
-    14.376249
+    2.055,
+    7.205,
+    9.945,
+    12.795
    ]
   },
   {
@@ -78,15 +54,15 @@
    ]
   },
   {
-   "ref": "U1",
-   "value": "AS5047P",
-   "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+   "ref": "J5",
+   "value": "3V3",
+   "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
    "side": "F",
    "box": [
-    2.055,
-    7.205,
-    9.945,
-    12.795
+    12.702494,
+    11.78375,
+    15.294998,
+    14.376249
    ]
   },
   {
@@ -112,6 +88,48 @@
     18.494999,
     19.896254
    ]
+  },
+  {
+   "ref": "J3",
+   "value": "CSN",
+   "footprint": "TestPoint_THTPad_D1.5mm_Drill0.7mm",
+   "side": "F",
+   "box": [
+    12.702494,
+    6.70375,
+    15.294998,
+    9.296249
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "100nF",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    9.975,
+    7.605,
+    12.025,
+    11.095
+   ]
   }
+ ],
+ "outline": [
+  [
+   18.0,
+   20.0
+  ],
+  [
+   0.0,
+   20.0
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   18.0,
+   0.0
+  ]
  ]
 }
