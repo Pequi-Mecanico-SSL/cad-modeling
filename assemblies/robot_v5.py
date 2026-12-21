@@ -86,7 +86,7 @@ SHELL_T, SHELL_Z0, SHELL_R = 1.5, 62.0, 89.8
 BATTERY = (78.0, 39.5, 35.0)  # 6S 1100, largest of the CNHL Black V2 / Turnigy Graphene listings
 CAP_D, CAP_L = 30.0, 35.0  # Chemi-Con ESMQ 1500 uF 200 V, 30 x 35, two, lying
 KICKER_BOARD = (70.0, 100.0, 1.6, 12.0)  # x, y, PCB, tallest part: adapted A-Team board outline (target)
-POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 30.4: back edge (CAN side) at x 38.5, long side along y
+POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 31.4: back edge (CAN side) at x 38.5, long side along y
 POWER_STANDOFF = 3.0  # parts on top (JLC single-side assembly); only solder tails underneath
 # pequi-ssl/placas/hat: ROCK 4D hat (2x14 socket over pins 1-28), parts up, lying over the Wi-Fi/RAM area.
 # Its KiCad origin in the ROCK 4D STEP frame (hat.py X0, Y0); hat PCB bottom = header plastic (2.5) + socket (8.5)
@@ -328,6 +328,14 @@ def upper_floor():
     # flattened to its solids: booleans on a moved nested compound use the children's unmoved geometry
     pb = Compound((Pos(POWER_X0, POWER_Y_MID - pw / 2, za + POWER_STANDOFF) * Rot(Z=90) * pq.board("energia", up="F")).solids())
     out.append(_named(pb, "power_board", Color(0.1, 0.4, 0.1)))
+    # KiCad (x, y) of the power board -> robot: (POWER_X0 + y, POWER_Y_MID - pw / 2 + x)
+    kx = lambda x, y: (POWER_X0 + y, POWER_Y_MID - pw / 2 + x)  # noqa: E731
+    z1 = za + POWER_STANDOFF + pq.PCB_T
+    (x0, y0), (x1, y1) = kx(-20.5, 14.5), kx(-8.1, 24.5)  # mated XT30 plug (~12 mm) + the cable leaving it
+    out.append(_named(_box(x0, x1, y0, y1, z1, z1 + 10.2), "xt30_plug", Color(0.9, 0.8, 0.1)))
+    for i, (hx, hy) in enumerate(((9.0, 29.6), (78.0, 29.2), (78.5, 3.0))):
+        out.append(_named(Pos(*kx(hx, hy), za) * Cylinder(2.5, POWER_STANDOFF, align=(Align.CENTER, Align.CENTER, Align.MIN)),
+                          f"power_standoff_{i}", GREY))
     zb = DECK_B_Z + DECK_T
     kx, ky, kt, kh = KICKER_BOARD
     out.append(_named(_box(-72, -72 + kx, -ky / 2, ky / 2, zb + 4, zb + 4 + kt + kh), "kicker_board", Color(0.1, 0.35, 0.1)))
@@ -383,7 +391,8 @@ def ball_coverage(children):
 ALLOWED = {frozenset(p) for p in [("bobbin_chip", "coil_chip"), ("bobbin_kick", "coil_kick")]
            + [(f"wheel_{i}", f"motor_{i}") for i in range(4)]  # motor shaft through the wheel hub
            + [("radxa_rock4d", "hat_rock4d"), ("radxa_rock4d", "hat_standoff"), ("hat_rock4d", "hat_standoff"),
-              ("radxa_rock4d", "hat_plugs")]}  # hat plugged on the header and on its standoff: checked on the real board
+              ("radxa_rock4d", "hat_plugs"), ("power_board", "xt30_plug")]
+           + [("power_board", f"power_standoff_{i}") for i in range(3)]}  # hat plugged on the header and on its standoff: checked on the real board
 
 
 def interferences(children, tol=1e-2):

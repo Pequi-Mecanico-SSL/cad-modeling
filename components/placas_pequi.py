@@ -17,6 +17,7 @@ REF = Path(__file__).resolve().parent.parent / "reference" / "placas"
 
 HEIGHT = {  # mm off the board
     "Fuse_Bourns_MF-RG500": 22.0,  # assumed: radial MF-R500 standing
+    "AMASS_XT30PW-F_1x02_P2.50mm_Horizontal": 10.2,  # assumed: XT30 right-angle housing height
     "PinSocket_2x14_P2.54mm_Vertical": 8.5,  # 2.54 mm female header, standard height
     "PinHeader_2x14_P2.54mm_Horizontal": 5.1,  # two rows of a right-angle header (plugs added in the assembly)
     "PinHeader_1x07_P2.54mm_Vertical": 22.0,  # assumed: header 8.5 + Dupont housing + wire bend
