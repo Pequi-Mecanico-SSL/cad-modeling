@@ -91,7 +91,7 @@ KICKER_X1, KICKER_STANDOFF = 4.0, 4.0
 KICKER_HOLES = ((4.2, 4.2), (95.8, 4.2), (4.2, 71.8), (95.8, 71.8))  # KiCad, chute/placa.py H1-H4
 # wires soldered from the top: (KiCad x0, x1, y0, y1) of each pad pair, bundle 8 mm over the board # assumed
 KICKER_WIRES = {"bank_C25": (12.0, 16.0, 1.5, 10.3), "bank_C26": (18.0, 22.0, 1.5, 10.3), "kick_coil": (30.0, 34.0, 1.5, 10.3),
-                "chip_coil": (52.0, 56.0, 1.5, 10.3), "battery": (17.0, 25.6, 71.2, 74.4), "can": (55.0, 58.2, 63.6, 71.0)}
+                "chip_coil": (52.0, 56.0, 1.5, 10.3), "battery": (16.5, 25.1, 71.2, 74.4), "can": (55.0, 58.2, 63.6, 71.0)}
 POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 31.4: back edge (CAN side) at x 38.5, long side along y
 POWER_STANDOFF = 3.0  # parts on top (JLC single-side assembly); only solder tails underneath
 # pequi-ssl/placas/hat: ROCK 4D hat (2x14 socket over pins 1-28), parts up, lying over the Wi-Fi/RAM area.
