@@ -33,7 +33,7 @@ HEIGHT = {  # mm off the board
     "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical": 12.0, "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical": 12.0,  # assumed: mated plug + wires
     "TO-263-2": 4.6, "Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm": 1.7, "LQFP-100_14x14mm_P0.5mm": 1.6, "TDSON-8-1": 1.1,  # datasheet
     "MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm": 1.1, "SOT-363_SC-70-6": 1.1, "SOT-23": 1.2,  # datasheet
-    "D_SMA": 2.4, "D_SMB": 2.5, "D_SMC": 2.6, "Crystal_SMD_3225-4Pin_3.2x2.5mm": 0.8,  # datasheet
+    "D_SMA": 2.4, "D_SMB": 2.5, "D_SMC": 2.6, "D_SOD-123F": 1.1, "Crystal_SMD_3225-4Pin_3.2x2.5mm": 0.8,  # datasheet
     "SW_Push_1P1T_XKB_TS-1187A": 1.5, "R_2512_6332Metric": 0.7,  # datasheet
     "C_0603_1608Metric": 0.9, "R_0603_1608Metric": 0.5, "L_0603_1608Metric": 0.9, "Fuse_0603_1608Metric": 0.9,  # assumed
     "LED_0603_1608Metric": 0.8, "LED_0805_2012Metric": 1.0,  # assumed
