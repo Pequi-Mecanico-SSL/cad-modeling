@@ -1,4 +1,4 @@
-"""Our single-sided boards (KiCad projects in pequi-ssl/placas): AS5047P encoder, CAN bridge, power board.
+"""Our single-sided boards (KiCad projects in pequi-ssl/placas): AS5047P encoder, CAN bridge, power board, kicker board.
 
 Each board comes from reference/placas/<board>.json (footprint courtyards exported from KiCad by
 placas/exportar_3d.py) with every footprint as a box of its courtyard and the height below.
@@ -27,6 +27,16 @@ HEIGHT = {  # mm off the board
     "L_7.3x7.3_H4.5": 4.5,  # footprint name
     "SOT-23-6": 1.45, "SOIC-8_3.9x4.9mm_P1.27mm": 1.75, "TSSOP-14_4.4x5mm_P0.65mm": 1.2,  # datasheet
     "C_1206_3216Metric": 1.8, "C_0805_2012Metric": 1.4, "R_0805_2012Metric": 0.6,  # assumed
+    # chute (kicker board)
+    "ETD29_14P_Horizontal": 26.0,  # assumed envelope of the hand-wound ETD29 (pequi-ssl/placas/modelos_3d.py)
+    "CP_Radial_D10.0mm_P5.00mm": 20.0,  # assumed 470 uF 35 V, 10 x 16-20
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical": 12.0, "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical": 12.0,  # assumed: mated plug + wires
+    "TO-263-2": 4.6, "Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm": 1.7, "LQFP-100_14x14mm_P0.5mm": 1.6, "TDSON-8-1": 1.1,  # datasheet
+    "MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm": 1.1, "SOT-363_SC-70-6": 1.1, "SOT-23": 1.2,  # datasheet
+    "D_SMA": 2.4, "D_SMB": 2.5, "D_SMC": 2.6, "Crystal_SMD_3225-4Pin_3.2x2.5mm": 0.8,  # datasheet
+    "SW_Push_1P1T_XKB_TS-1187A": 1.5, "R_2512_6332Metric": 0.7,  # datasheet
+    "C_0603_1608Metric": 0.9, "R_0603_1608Metric": 0.5, "L_0603_1608Metric": 0.9, "Fuse_0603_1608Metric": 0.9,  # assumed
+    "LED_0603_1608Metric": 0.8, "LED_0805_2012Metric": 1.0,  # assumed
 }
 SKIP = ("MountingHole", "TestPoint", "SolderJumper", "SolderWire")
 
@@ -63,7 +73,7 @@ def size(name: str) -> tuple[float, float]:
 
 
 if __name__ == "__main__":
-    for n in ("as5047p", "hat", "energia", "pmw3389"):
+    for n in ("as5047p", "hat", "energia", "pmw3389", "chute"):
         b = board(n)
         assert b.is_valid
         bb = b.bounding_box()

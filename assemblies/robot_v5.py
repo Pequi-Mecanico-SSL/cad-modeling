@@ -85,7 +85,13 @@ TOP_Z, TOP_T = 145.0, 2.0  # vision pattern plate; robot height 147 < 150
 SHELL_T, SHELL_Z0, SHELL_R = 1.5, 62.0, 89.8
 BATTERY = (78.0, 39.5, 35.0)  # 6S 1100, largest of the CNHL Black V2 / Turnigy Graphene listings
 CAP_D, CAP_L = 30.0, 35.0  # Chemi-Con ESMQ 1500 uF 200 V, 30 x 35, two, lying
-KICKER_BOARD = (70.0, 100.0, 1.6, 12.0)  # x, y, PCB, tallest part: adapted A-Team board outline (target)
+# pequi-ssl/placas/chute (adapted A-Team kicker v4, 100 x 76, parts up on M3 standoffs): its KiCad y=0 edge (solenoid
+# and bank wire pads) at x = KICKER_X1, facing the front; KiCad (x, y) -> robot (KICKER_X1 - y, 50 - x)
+KICKER_X1, KICKER_STANDOFF = 4.0, 4.0
+KICKER_HOLES = ((4.2, 4.2), (95.8, 4.2), (4.2, 71.8), (95.8, 71.8))  # KiCad, chute/placa.py H1-H4
+# wires soldered from the top: (KiCad x0, x1, y0, y1) of each pad pair, bundle 8 mm over the board # assumed
+KICKER_WIRES = {"bank_C25": (12.0, 16.0, 1.5, 10.3), "bank_C26": (18.0, 22.0, 1.5, 10.3), "kick_coil": (30.0, 34.0, 1.5, 10.3),
+                "chip_coil": (52.0, 56.0, 1.5, 10.3), "battery": (29.5, 38.0, 71.2, 74.4), "can": (55.0, 58.2, 63.6, 71.0)}
 POWER_X0, POWER_Y_MID = 38.5, 0.0  # pequi-ssl/placas/energia, 80 x 31.4: back edge (CAN side) at x 38.5, long side along y
 POWER_STANDOFF = 3.0  # parts on top (JLC single-side assembly); only solder tails underneath
 # pequi-ssl/placas/hat: ROCK 4D hat (2x14 socket over pins 1-28), parts up, lying over the Wi-Fi/RAM area.
@@ -311,6 +317,23 @@ def hat_extras():
     return [_named(plugs, "hat_plugs", Color(0.1, 0.1, 0.1)), _named(post, "hat_standoff", GREY)]
 
 
+def kicker_board(zb):
+    """The kicker board on deck B: parts up (frame x = KiCad x, y = -KiCad y), turned so its KiCad y=0 edge faces +X."""
+    z = zb + KICKER_STANDOFF
+    kb = Compound((Pos(KICKER_X1, 50.0, z) * Rot(Z=-90) * pq.board("chute", up="F")).solids())
+    out = [_named(kb, "kicker_board", Color(0.1, 0.35, 0.1))]
+    to_robot = lambda x, y: (KICKER_X1 - y, 50.0 - x)  # noqa: E731
+    for i, (hx, hy) in enumerate(KICKER_HOLES):
+        out.append(_named(Pos(*to_robot(hx, hy), zb) * Cylinder(2.5, KICKER_STANDOFF, align=(Align.CENTER, Align.CENTER, Align.MIN)),
+                          f"kicker_standoff_{i}", GREY))
+    zt = z + pq.PCB_T
+    for name, (x0, x1, y0, y1) in KICKER_WIRES.items():
+        (ax, ay), (bx, by) = to_robot(x0, y0), to_robot(x1, y1)
+        out.append(_named(_box(min(ax, bx), max(ax, bx), min(ay, by), max(ay, by), zt, zt + 8.0), f"kicker_wires_{name}",
+                          Color(0.7, 0.1, 0.1)))
+    return out
+
+
 def upper_floor():
     out = [_plate(DECK_B_Z, DECK_T, "deck_B"), _plate(TOP_Z, TOP_T, "top_plate", wheel_cuts=False)]
     for i, (x, y) in enumerate(COLUMNS_DIV_B):
@@ -337,8 +360,7 @@ def upper_floor():
         out.append(_named(Pos(*kx(hx, hy), za) * Cylinder(2.5, POWER_STANDOFF, align=(Align.CENTER, Align.CENTER, Align.MIN)),
                           f"power_standoff_{i}", GREY))
     zb = DECK_B_Z + DECK_T
-    kx, ky, kt, kh = KICKER_BOARD
-    out.append(_named(_box(-72, -72 + kx, -ky / 2, ky / 2, zb + 4, zb + 4 + kt + kh), "kicker_board", Color(0.1, 0.35, 0.1)))
+    out += kicker_board(zb)
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
     out.append(_named(_box(10, 10 + (mx1 - mx0), -(my1 - my0) / 2, (my1 - my0) / 2, zb + 5, zb + 5 + (mz1 - mz0)), "radxa_rock4d", Color(0.1, 0.1, 0.1)))
     out.append(_named(_box(-40, -40 + ELRS[0], 58, 58 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
