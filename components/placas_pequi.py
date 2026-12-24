@@ -38,6 +38,7 @@ HEIGHT = {  # mm off the board
     "C_0603_1608Metric": 0.9, "R_0603_1608Metric": 0.5, "L_0603_1608Metric": 0.9, "Fuse_0603_1608Metric": 0.9,  # assumed
     "LED_0603_1608Metric": 0.8, "LED_0805_2012Metric": 1.0,  # assumed
     "TO-252-2": 2.4, "D_SOD-123": 1.35,  # datasheet (IRFR420 DPAK, BZT52 SOD-123)
+    "L_Coilcraft_XAL7070": 7.1,  # kicker 3V3 buck inductor (Coilcraft XAL7070, 7.1 mm max)
     "R_Cimento_5W_Vertical": 28.5,  # Yageo SQM500 vertical: 25 mm body on 3.5 mm leads (bank dump resistor R108)
 }
 SKIP = ("MountingHole", "TestPoint", "SolderJumper", "SolderWire")
