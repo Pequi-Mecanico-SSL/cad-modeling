@@ -354,8 +354,10 @@ def upper_floor():
     # KiCad (x, y) of the power board -> robot: (POWER_X0 + y, POWER_Y_MID - pw / 2 + x)
     kx = lambda x, y: (POWER_X0 + y, POWER_Y_MID - pw / 2 + x)  # noqa: E731
     z1 = za + POWER_STANDOFF + pq.PCB_T
-    (x0, y0), (x1, y1) = kx(-20.5, 14.5), kx(-8.1, 24.5)  # mated XT30 plug (~12 mm) + the cable leaving it
-    out.append(_named(_box(x0, x1, y0, y1, z1, z1 + 10.2), "xt30_plug", Color(0.9, 0.8, 0.1)))
+    # battery pigtail: two 12 AWG wires soldered on JB+/JB- (left end), leaving the short edge and tied to the column at
+    # (45, -45); the XT60 (male on the pigtail, female on the battery) and the fuse ride in the harness beside the battery
+    (x0, y0), (x1, y1) = kx(-12.0, 11.9), kx(0.0, 26.9)
+    out.append(_named(_box(x0, x1, y0, y1, z1, z1 + 6.0), "battery_pigtail", Color(0.8, 0.1, 0.1)))
     for i, (hx, hy) in enumerate(((9.0, 29.6), (78.0, 29.2), (78.5, 3.0))):
         out.append(_named(Pos(*kx(hx, hy), za) * Cylinder(2.5, POWER_STANDOFF, align=(Align.CENTER, Align.CENTER, Align.MIN)),
                           f"power_standoff_{i}", GREY))
@@ -413,7 +415,7 @@ def ball_coverage(children):
 ALLOWED = {frozenset(p) for p in [("bobbin_chip", "coil_chip"), ("bobbin_kick", "coil_kick")]
            + [(f"wheel_{i}", f"motor_{i}") for i in range(4)]  # motor shaft through the wheel hub
            + [("radxa_rock4d", "hat_rock4d"), ("radxa_rock4d", "hat_standoff"), ("hat_rock4d", "hat_standoff"),
-              ("radxa_rock4d", "hat_plugs"), ("power_board", "xt30_plug")]
+              ("radxa_rock4d", "hat_plugs"), ("power_board", "battery_pigtail")]
            + [("power_board", f"power_standoff_{i}") for i in range(3)]}  # hat plugged on the header and on its standoff: checked on the real board
 
 
