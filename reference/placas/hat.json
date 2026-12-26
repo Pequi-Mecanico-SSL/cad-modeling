@@ -6,15 +6,15 @@
  ],
  "parts": [
   {
-   "ref": "C1",
-   "value": "100nF",
-   "footprint": "C_0805_2012Metric",
+   "ref": "IMU",
+   "value": "MinIMU-9 v5",
+   "footprint": "MinIMU-9 v5",
    "side": "F",
    "box": [
-    18.875,
-    11.255,
-    20.925,
-    14.745
+    25.955,
+    22.555,
+    38.745,
+    38.345
    ]
   },
   {
@@ -30,18 +30,6 @@
    ]
   },
   {
-   "ref": "IMU",
-   "value": "MinIMU-9 v5",
-   "footprint": "MinIMU-9 v5",
-   "side": "F",
-   "box": [
-    25.955,
-    22.555,
-    38.745,
-    38.345
-   ]
-  },
-  {
    "ref": "JCH",
    "value": "CANH",
    "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
@@ -51,18 +39,6 @@
     9.535,
     37.145,
     12.465
-   ]
-  },
-  {
-   "ref": "JCL",
-   "value": "CANL",
-   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
-   "side": "F",
-   "box": [
-    33.855,
-    13.135,
-    37.145,
-    16.065
    ]
   },
   {
@@ -78,15 +54,39 @@
    ]
   },
   {
+   "ref": "JCL",
+   "value": "CANL",
+   "footprint": "SolderWire-0.25sqmm_1x01_D0.65mm_OD1.7mm",
+   "side": "F",
+   "box": [
+    33.855,
+    13.135,
+    37.145,
+    16.065
+   ]
+  },
+  {
    "ref": "J2",
    "value": "2x14 90\u00b0 Dupont",
    "footprint": "PinHeader_2x14_P2.54mm_Horizontal",
    "side": "F",
    "box": [
     -6.535,
-    2.655,
+    2.255,
     8.415,
-    39.315
+    38.915
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "100nF",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    18.875,
+    11.255,
+    20.925,
+    14.745
    ]
   },
   {

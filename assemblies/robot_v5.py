@@ -311,7 +311,7 @@ def can_hat(without=()):
 def hat_extras():
     """Dupont plugs on the right-angle connector (14 mm housings past the 6 mm pins) and the M2.5 standoff."""
     hx, hy = HAT_ORIGIN_STEP
-    plugs = _rock_to_robot() * Pos(hx, hy, HAT_Z_STEP) * _box(-20.6, -6.6, -38.8, -3.2, pq.PCB_T, pq.PCB_T + 5.1)
+    plugs = _rock_to_robot() * Pos(hx, hy, HAT_Z_STEP) * _box(-20.6, -6.6, -38.4, -2.8, pq.PCB_T, pq.PCB_T + 5.1)  # J2 0.4 mm lower since 26/12 (rows aligned with the socket)
     sx, sy = HAT_STANDOFF_STEP
     post = _rock_to_robot() * Pos(sx, sy, 1.2) * Cylinder(2.5, HAT_Z_STEP - 1.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return [_named(plugs, "hat_plugs", Color(0.1, 0.1, 0.1)), _named(post, "hat_standoff", GREY)]
