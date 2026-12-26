@@ -30,7 +30,7 @@ HEIGHT = {  # mm off the board
     "ETD29_14P_Horizontal": 26.0,  # assumed envelope of the hand-wound ETD29 (pequi-ssl/placas/modelos_3d.py)
     "CP_Radial_D10.0mm_P5.00mm": 20.0,  # assumed 470 uF 35 V, 10 x 16-20
     "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical": 12.0, "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical": 12.0,  # assumed: mated plug + wires
-    "TO-263-2": 4.6, "Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm": 1.7, "LQFP-100_14x14mm_P0.5mm": 1.6, "TDSON-8-1": 1.1,  # datasheet
+    "TO-263-2": 4.6, "Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm": 1.7, "HVSSOP-8-1EP_3x3mm_P0.65mm_TI_DGN0008C": 1.1, "LQFP-100_14x14mm_P0.5mm": 1.6, "TDSON-8-1": 1.1,  # datasheet
     "MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm": 1.1, "SOT-363_SC-70-6": 1.1, "SOT-23": 1.2,  # datasheet
     "D_SMA": 2.4, "D_SMB": 2.5, "D_SMC": 2.6, "D_SOD-123F": 1.1, "Crystal_SMD_3225-4Pin_3.2x2.5mm": 0.8,  # datasheet
     "SW_Push_1P1T_XKB_TS-1187A": 1.5, "R_2512_6332Metric": 0.7,  # datasheet
