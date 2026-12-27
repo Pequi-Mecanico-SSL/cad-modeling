@@ -42,7 +42,13 @@ HEIGHT = {  # mm off the board
     "R_Cimento_5W_Vertical": 30.0,
     # esc2_roda (STSPIN32G4 wheel ESC)
     "L_Sunlord_SWPA4030S": 3.0, "QFN-64-1EP_9x9mm_P0.5mm_EP4.1x4.1mm": 1.0, "VSON-8_3.3x3.3mm_P0.65mm_NexFET": 1.05,
-    "TSSOP-8_4.4x3mm_P0.65mm": 1.2, "C_0402_1005Metric": 0.55,  # datasheet / IPC max  # Yageo SQM500 vertical: 25 mm body 4-5 mm off the board (dump resistors R108/R125)
+    "TSSOP-8_4.4x3mm_P0.65mm": 1.2, "C_0402_1005Metric": 0.55,
+    # carrier (CM5): o courtyard do DF40 A+B é o contorno da CM5 (40 x 55): módulo + pilha de 1,5 mm; o dissipador é à parte
+    "DF40C-200DS-D4-OK": 4.7, "M2_NGFF_KEY_E_1": 4.2,  # assumed: cartão 2230 no espaçador
+    "FH35C_31P_0_6SHW": 1.2, "U.FL_Hirose_U.FL-R-SMT-1_Vertical": 1.25, "USB_C_Receptacle_HRO_TYPE-C-31-M-12": 3.31,  # datasheet / assumed (FH35C)
+    "Wio-LR2021_V1": 2.8,  # Seeed: 17,07 x 10,42 x 2,8
+    "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y": 0.86, "WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm": 0.8, "SOT-323_SC-70": 1.1,  # datasheet
+    "JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal": 5.0,  # assumed: com o plugue  # datasheet / IPC max  # Yageo SQM500 vertical: 25 mm body 4-5 mm off the board (dump resistors R108/R125)
 }
 SKIP = ("MountingHole", "TestPoint", "SolderJumper", "SolderWire")
 
@@ -79,7 +85,7 @@ def size(name: str) -> tuple[float, float]:
 
 
 if __name__ == "__main__":
-    for n in ("as5047p", "hat", "energia", "pmw3389", "chute", "esc2_roda", "esc2_driblador"):
+    for n in ("as5047p", "hat", "energia", "pmw3389", "chute", "esc2_roda", "esc2_driblador", "carrier"):
         b = board(n)
         assert b.is_valid
         bb = b.bounding_box()

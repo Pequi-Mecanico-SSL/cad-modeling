@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from build123d import Align, Color, Compound, Cylinder, Pos, Rot, Sphere  # noqa: E402
 
 import robot_v5 as v5  # noqa: E402
+from components import placas_pequi as pq  # noqa: E402
 from parts import kicker as k  # noqa: E402
 from sslcad import build, check_robot_envelope  # noqa: E402
 
@@ -38,13 +39,22 @@ TOP = {
     "csi_connector": (50.0, 56.0, -6.0, 6.0, 1.2),  # FH35C 31 pin 0.3 mm, right under the camera
 }
 # capacitors under the carrier, lying: (x0, x1, y0, y1) of body + lead bend; axis along the long side
-CAP_D, CAP_GAP = 18.0, 0.5
-CAPS = [(-1.0, 32.5, 0.5, 19.3), (-1.0, 32.5, 20.0, 38.8), (-27.5, -8.7, 20.5, 54.0), (-8.0, 25.5, 39.5, 58.3),
+CAP_D, CAP_GAP = 18.0, 2.5  # 2,5 mm sob a placa: terminais THT acima do banco cortados a <= 1,5 mm
+# vagas usadas pela carrier (placas/carrier/placa.py, BANCO): a vaga (-1..32,5, 20..38,8) saiu (as ilhas caíam no dribbler
+# e na fonte de 4,1 V); entrou a (-62..-28,5, 20,5..39,3), ao lado da bateria
+CAPS = [(-1.0, 32.5, 0.5, 19.3), (-62.0, -28.5, 20.5, 39.3), (-27.5, -8.7, 20.5, 54.0), (-8.0, 25.5, 39.5, 58.3),
         (-25.0, 8.5, 59.0, 77.8)]
 CAPS += [(x0, x1, -y1, -y0) for x0, x1, y0, y1 in CAPS]
 SCREWS = v5.COLUMNS_DIV_B + v5.COLUMNS_B_TOP  # M3 through the carrier
 KEEP_V5 = ("battery", "power_board", "battery_pigtail", "power_standoff", "column_A", "top_plate", "shell",
            "camera_board", "camera_lens", "camera_bracket")
+
+
+def carrier_parts():
+    """Peças da carrier real (placas/carrier, exportar_cad.py): KiCad (X, Y) -> robô (X - 100, 100 - Y)."""
+    bd = pq.board("carrier", up="F")
+    kids = [Pos(-100, 100, CARRIER_Z0) * k for k in bd.children if k.label != "pcb"]
+    return Compound(children=kids)
 
 
 def carrier():
@@ -64,19 +74,27 @@ def cap(x0, x1, y0, y1):
 
 
 def camera_fpc():
-    """Short FPC from the camera's lower edge straight down to the FH35C on the carrier."""
+    """FPC from the camera's lower edge down to the FH35C (J309), which sits beside the IGBTs (robot y ~13..19): down
+    to 8 mm over the carrier (IGBTs are 4.6 mm), sideways to the connector, down onto it."""
     xb = v5.CAM_X - v5.CAM_BOARD[0] / 2 * math.sin(math.radians(v5.CAM_TILT)) - 1.0
     zb = v5.CAM_Z - v5.CAM_BOARD[0] / 2 * math.cos(math.radians(v5.CAM_TILT)) - 0.5
-    x0, x1, y0, y1, h = TOP["csi_connector"]
-    return v5._box(xb - 0.3, xb, -5.5, 5.5, ZC + h, zb)
+    j = next(q for q in json.loads((Path(__file__).parents[1] / "reference" / "placas" / "carrier.json").read_text())["parts"]
+             if q["ref"] == "J309")
+    jx0, jy0, jx1, jy1 = j["box"]
+    rx0, rx1, ry0, ry1 = jx0 - 100, jx1 - 100, 100 - jy1, 100 - jy0  # robot frame
+    zf = ZC + 8.0
+    return (v5._box(xb - 0.3, xb, -5.5, 5.5, zf, zb)
+            + v5._box(min(xb - 0.3, rx0), max(xb, rx1), -5.5, ry1, zf - 0.3, zf)
+            + v5._box(rx0, rx1, ry0, ry1, ZC + 1.2, zf - 0.3))
 
 
 def upper_floor():
     out = [c for c in v5.upper_floor() if c.label.startswith(KEEP_V5) and not c.label.startswith("capacitor")]
     out.append(carrier())
-    for name, (x0, x1, y0, y1, h) in TOP.items():
-        z0 = ZC + (TOP["cm5"][4] if name == "cm5_heatsink" else 0.0)
-        out.append(v5._named(v5._box(x0, x1, y0, y1, z0, ZC + h), name, DARK if name.startswith("cm5") else GREEN))
+    for k in carrier_parts().children:  # caixas separadas; entre si quem confere é a placa (sobreposições/DRC)
+        out.append(v5._named(k, f"carrier_{k.label}", GREEN))
+    x0, x1, y0, y1, h = TOP["cm5_heatsink"]
+    out.append(v5._named(v5._box(x0, x1, y0, y1, ZC + TOP["cm5"][4], ZC + h), "cm5_heatsink", DARK))
     for i, c in enumerate(CAPS):
         out.append(v5._named(cap(*c), f"capacitor_{i}", Color(0.1, 0.1, 0.4)))
     out.append(v5._named(camera_fpc(), "camera_fpc", Color(0.85, 0.6, 0.1)))
@@ -87,13 +105,35 @@ def upper_floor():
     return out
 
 
+def interferences(children, tol=1e-2):
+    """A do robot_v5, sem comparar peças da carrier entre si (27/12: a carrier inteira como um composto só, testada
+    contra cada peça três vezes, encheu 46 GB de memória)."""
+    car = [c for c in children if c.label.startswith("carrier_")]
+    resto = [c for c in children if not c.label.startswith("carrier_")]
+    bad = v5.interferences(resto, tol)
+    for c in resto:
+        cb = c.bounding_box()
+        for q in car:
+            if q.bounding_box().overlaps(cb):
+                i = q & c
+                if i is not None and i.volume > tol:
+                    bad.append((q.label, c.label, round(i.volume, 1)))
+    return bad
+
+
+_UPPER = []
+
+
 def robot_envelopes(kick_dx=0.0, chip_dx=0.0):
+    """O andar de cima não muda com o chute: montado uma vez (refazer a cada chamada enchia a memória)."""
+    if not _UPPER:
+        _UPPER.extend(upper_floor())
     ch = [c for c in v5.robot_envelopes(kick_dx, chip_dx) if c.bounding_box().max.Z <= v5.DIV_TOP + 1e-6
           or c.label in ("bottom_cover", "divider")]
-    return ch + upper_floor()
+    return ch + _UPPER
 
 
-v5.MASS.update({"carrier": 70, "cm5_heatsink": 25, "cm5": 20, "m2_card": 4, "radio": 3, "antenna": 1, "imu": 1,
+v5.MASS.update({"carrier_": 0.45, "carrier": 70, "cm5_heatsink": 25, "cm5": 20, "m2_card": 4, "radio": 3, "antenna": 1, "imu": 1,
                 "power_dcdc": 8, "kicker_charger": 75, "dribbler_stage": 4, "csi": 1, "capacitor": 12})
 
 
@@ -101,14 +141,14 @@ if __name__ == "__main__":
     env = robot_envelopes()
     check_robot_envelope(Compound(children=env))
     print("envelope 180 x 150: ok")
-    print("interferences at rest:", v5.interferences(env) or "none")
+    print("interferences at rest:", interferences(env) or "none")
     print("columns not on solid plate:", v5.columns_on_plates(env) or "none")
     assert not v5.columns_on_plates(env)
     cov, front = v5.ball_coverage(env)
     print(f"ball coverage {cov:.1%} (hull front x {front:.2f})")
     assert cov <= 0.20
     for kdx, cdx in ((k.STROKE, 0.0), (0.0, k.STROKE_CHIP)):
-        print(f"kick {kdx} / chip {cdx} out:", v5.interferences(robot_envelopes(kdx, cdx)) or "none")
+        print(f"kick {kdx} / chip {cdx} out:", interferences(robot_envelopes(kdx, cdx)) or "none")
     W, X, Y, Z = v5.center_of_mass(env)
     print(f"mass ~{W/1000:.2f} kg, center of mass ({X:.1f}, {Y:.1f}, {Z:.1f}) mm")
     # planning data for the carrier board (KiCad frame = robot x, -y; origin at the robot centre)
