@@ -27,7 +27,7 @@ GREEN, DARK = Color(0.1, 0.4, 0.15), Color(0.12, 0.12, 0.12)
 TOP = {
     "cm5": (-50.0, -10.0, -27.5, 27.5, 4.7),  # Radxa CM5 55 x 40 on DF40 (1.5 stack + 1.2 PCB + 2.0 parts)
     "cm5_heatsink": (-50.0, -10.0, -20.0, 20.0, 16.7),  # assumed 40 x 40 x 12 heatsink over the SoC
-    "m2_card": (-45.0, -15.0, 31.0, 53.0, 4.0),  # M.2 2230 key E (plan B radio), connector + card
+    "m2_card": (-45.0, -15.0, 29.5, 51.5, 4.0),  # M.2 2230 key E (plan B radio), connector + card
     "radio_lr2021": (-70.0, -54.0, -7.0, 7.0, 2.5),  # LR2021 chip-down + RF switches, shield can
     "antenna_2g4": (-84.0, -72.0, 9.0, 21.0, 1.5),  # chip antenna + its ground keep-out (back edge)
     "antenna_subghz": (-84.0, -72.0, -21.0, -9.0, 1.5),
@@ -102,6 +102,8 @@ if __name__ == "__main__":
     check_robot_envelope(Compound(children=env))
     print("envelope 180 x 150: ok")
     print("interferences at rest:", v5.interferences(env) or "none")
+    print("columns not on solid plate:", v5.columns_on_plates(env) or "none")
+    assert not v5.columns_on_plates(env)
     cov, front = v5.ball_coverage(env)
     print(f"ball coverage {cov:.1%} (hull front x {front:.2f})")
     assert cov <= 0.20

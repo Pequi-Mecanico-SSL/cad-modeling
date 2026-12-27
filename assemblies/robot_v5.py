@@ -334,7 +334,7 @@ def cover_for_sensors(cover):
 
 
 COLUMNS_DIV_B = [(-30, -60), (-30, 60), (45, -45), (45, 45), (-84, 0)]
-COLUMNS_B_TOP = [(-60, -58), (-60, 58), (40, -55), (40, 55)]
+COLUMNS_B_TOP = [(-40, -56), (-40, 56), (40, -55), (40, 55)]  # (-60, +-58) ficava sobre o corte da roda de 135/225 graus (27/12)
 HAT_MAGNET = (8.0, 3.0)  # N52 disc in each top column; its mate (magnet or steel washer) glued under the top plate
 
 
@@ -438,7 +438,7 @@ def upper_floor():
     lx, ly, lz = ROCK4D_LOW
     rock -= _box(lx, 100, -ly, ly, lz, 200)  # low front (HDMI only): room for the camera, checked on the real STEP
     out.append(_named(rock, "radxa_rock4d", Color(0.1, 0.1, 0.1)))
-    out.append(_named(_box(-40, -40 + ELRS[0], 58, 58 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
+    out.append(_named(_box(-20, -20 + ELRS[0], 54, 54 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
     out.append(_named(can_hat(), "hat_rock4d", Color(0.1, 0.4, 0.1)))
     out += hat_extras()
     out += front_camera()
@@ -461,6 +461,30 @@ def robot_envelopes(kick_dx=0.0, chip_dx=0.0):
     ch += sensors
     ch += upper_floor()
     return ch
+
+
+def columns_on_plates(children, decks=("deck_B", "carrier"), base="divider"):
+    """Every column end that rests on a plate must sit fully on solid plate (27/12: two top columns stood over a wheel
+    cut). Checked on the annulus outside the screw hole (r 2): column_A bottom on the divider and top under deck B /
+    carrier; column_B bottom on deck B / carrier (its top carries the hat magnet). Returns [(column, end, fraction)]."""
+    dk = [c for c in children if c.label in decks]
+    dv = [c for c in children if c.label == base]
+    bad = []
+    for c in children:
+        if not c.label.startswith(("column_A", "column_B")):
+            continue
+        bb = c.bounding_box()
+        r = (bb.max.X - bb.min.X) / 2
+        x, y = (bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2
+        ends = [("bottom", bb.min.Z, dv), ("top", bb.max.Z, dk)] if c.label.startswith("column_A") else [("bottom", bb.min.Z, dk)]
+        for end, z, plates in ends:
+            ring = Pos(x, y, z - 0.5) * (Cylinder(r, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+                                         - Cylinder(2.0, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+            hit = sum(getattr(p & ring, "volume", 0.0) or 0.0 for p in plates)
+            frac = hit / (math.pi * (r * r - 4.0) * 0.5)  # the plate fills half of the 1 mm ring at its face
+            if frac < 0.99:
+                bad.append((c.label, end, round(frac, 3)))
+    return bad
 
 
 def ball_coverage(children):
@@ -592,6 +616,8 @@ if __name__ == "__main__":
     check_robot_envelope(Compound(children=robot_envelopes()))
     print("envelope 180 x 150: ok")
     print("interferences at rest:", interferences(env) or "none")
+    print("columns not on solid plate:", columns_on_plates(env) or "none")
+    assert not columns_on_plates(env)
     cov, front = ball_coverage(env)
     print(f"ball coverage {cov:.1%} (hull front x {front:.2f})")
     assert cov <= 0.20, "ball coverage over 20%"
