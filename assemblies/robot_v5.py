@@ -101,6 +101,13 @@ HAT_STANDOFF_STEP = (-16.8, -45.54)  # ROCK 4D corner hole next to header pin 1 
 HAT_Z_STEP = 1.2 + 2.5 + 8.5  # ROCK 4D PCB top is STEP z 1.2
 ELRS = (26.0, 16.0, 6.0)  # assumed receiver; antenna not modeled
 ROCK4D_STEP_BB = ((-20.80, -49.54, -3.50), (38.46, 38.24, 17.46))  # STEP bbox: board along Y
+ROCK4D_CSI_STEP = ((-12.7, -47.9, -1.0), (-1.9, -44.7, 0.0))  # FPC_31P_0D3_LIE (MIPI CSI, 4 lanes) on the board underside
+# front camera (Radxa CSI module on the 31-pin 0.3 mm FPC; e.g. Radxa Camera 4K / 8M): board 25 x 24 x 1, lens body
+# 12 x 12 x 9 (M12 holder) in front; over the low front of the ROCK 4D, behind the open front (x < FRONT_X), tilted down
+CAM_BOARD, CAM_LENS = (24.0, 25.0, 1.2), (9.0, 12.0, 12.0)  # x (depth) along the view, y, z
+CAM_TILT = 20.0  # deg down: lens axis; with ~50 deg vertical FOV the ground shows from ~12 cm ahead up to the horizon
+CAM_X, CAM_Z = 60.0, 132.5  # board centre (y = 0): over the front of the ROCK 4D, under the top plate
+ROCK4D_LOW = (48.0, 16.0, 120.0)  # robot frame: x >= 48 and |y| <= 16 the ROCK 4D stays below z 120 (HDMI top 118.9)
 
 
 def _box(x0, x1, y0, y1, z0, z1):
@@ -317,6 +324,35 @@ def hat_extras():
     return [_named(plugs, "hat_plugs", Color(0.1, 0.1, 0.1)), _named(post, "hat_standoff", GREY)]
 
 
+
+def front_camera():
+    """Front camera over the low front of the ROCK 4D (only the HDMI there, top z 118.9), on a printed bar between the
+    two front deck-B columns (not on the top plate: that one comes off with the hat). FPC from the CSI connector on the
+    ROCK 4D underside out of its -Y edge, up beside the hat and forward to the camera's lower edge."""
+    by, bz = CAM_BOARD[1], CAM_BOARD[2]
+    lt, ly, lz = CAM_LENS
+    tilt = Pos(CAM_X, 0, CAM_Z) * Rot(Y=CAM_TILT)
+    board = tilt * _box(-0.6, 0.6, -by / 2, by / 2, -CAM_BOARD[0] / 2, CAM_BOARD[0] / 2)
+    lens = tilt * _box(0.6, 0.6 + lt, -ly / 2, ly / 2, -lz / 2, lz / 2)
+    (cx0, cy0, _), (cx1, cy1, _) = ROCK4D_CSI_STEP
+    r = _rock_to_robot().position
+    x0, x1, yc = cx0 + r.X, cx1 + r.X, cy1 + r.Y  # connector x span and its -Y face
+    ye = ROCK4D_STEP_BB[0][1] + r.Y - 1.2  # FPC 1.2 mm outside the -Y board edge
+    zp = r.Z  # ROCK 4D PCB underside (STEP z 0)
+    zf = ROCK4D_LOW[2] + 0.5  # FPC height over the low front
+    w = 11.0  # 31 pins x 0.3 mm + margins
+    xb = CAM_X - CAM_BOARD[0] / 2 * math.sin(math.radians(CAM_TILT)) - 1.0  # camera's lower edge
+    fpc = (_box(x0, x1, ye - 0.3, yc, zp - 1.0, zp - 0.7)  # out of the connector past the edge
+           + _box(x0, x1, ye - 0.3, ye, zp - 1.0, zf + 0.3)  # up along the edge
+           + _box(x0, 52.0, ye - 0.3, ye, zf, zf + 0.3)  # forward beside the hat
+           + _box(49.0, 52.0, ye - 0.3, w / 2, zf, zf + 0.3)  # in, behind the HDMI
+           + _box(49.0, xb, -w / 2, w / 2, zf, zf + 0.3))  # to the camera
+    bar = (_box(36.0, 44.0, -55.0, 55.0, 136.0, 140.0)  # clamped on columns B2/B3 (centres x 40, y +-55), under their
+           + _box(44.0, CAM_X + 1.0, -10.0, 10.0, 136.0, 140.0))  # magnets; arm to the back of the camera board (screws)
+    return [_named(board, "camera_board", Color(0.1, 0.5, 0.2)), _named(lens, "camera_lens", Color(0.1, 0.1, 0.1)),
+            _named(fpc, "camera_fpc", Color(0.85, 0.6, 0.1)), _named(bar, "camera_bracket", BLUE)]
+
+
 def kicker_board(zb):
     """The kicker board on deck B: parts up (frame x = KiCad x, y = -KiCad y), turned so its KiCad y=0 edge faces +X."""
     z = zb + KICKER_STANDOFF
@@ -364,10 +400,14 @@ def upper_floor():
     zb = DECK_B_Z + DECK_T
     out += kicker_board(zb)
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
-    out.append(_named(_box(10, 10 + (mx1 - mx0), -(my1 - my0) / 2, (my1 - my0) / 2, zb + 5, zb + 5 + (mz1 - mz0)), "radxa_rock4d", Color(0.1, 0.1, 0.1)))
+    rock = _box(10, 10 + (mx1 - mx0), -(my1 - my0) / 2, (my1 - my0) / 2, zb + 5, zb + 5 + (mz1 - mz0))
+    lx, ly, lz = ROCK4D_LOW
+    rock -= _box(lx, 100, -ly, ly, lz, 200)  # low front (HDMI only): room for the camera, checked on the real STEP
+    out.append(_named(rock, "radxa_rock4d", Color(0.1, 0.1, 0.1)))
     out.append(_named(_box(-40, -40 + ELRS[0], 58, 58 + ELRS[1], zb, zb + ELRS[2]), "elrs_rx", Color(0.3, 0.3, 0.3)))
     out.append(_named(can_hat(), "hat_rock4d", Color(0.1, 0.4, 0.1)))
     out += hat_extras()
+    out += front_camera()
     shell = Pos(Z=SHELL_Z0) * (Cylinder(SHELL_R, TOP_Z + TOP_T - SHELL_Z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
                                - Cylinder(SHELL_R - SHELL_T, 300, align=(Align.CENTER, Align.CENTER, Align.MIN)))
     shell -= Pos(k.FRONT_X, -100, 0) * Box(50, 200, 300, align=(Align.MIN, Align.MIN, Align.MIN))
@@ -415,7 +455,9 @@ def ball_coverage(children):
 ALLOWED = {frozenset(p) for p in [("bobbin_chip", "coil_chip"), ("bobbin_kick", "coil_kick")]
            + [(f"wheel_{i}", f"motor_{i}") for i in range(4)]  # motor shaft through the wheel hub
            + [("radxa_rock4d", "hat_rock4d"), ("radxa_rock4d", "hat_standoff"), ("hat_rock4d", "hat_standoff"),
-              ("radxa_rock4d", "hat_plugs"), ("power_board", "battery_pigtail")]
+              ("radxa_rock4d", "hat_plugs"), ("power_board", "battery_pigtail"),
+              ("camera_board", "camera_lens"), ("camera_board", "camera_bracket"), ("camera_board", "camera_fpc"),
+              ("camera_fpc", "radxa_rock4d"), ("camera_bracket", "column_B_2"), ("camera_bracket", "column_B_3")]
            + [("power_board", f"power_standoff_{i}") for i in range(3)]}  # hat plugged on the header and on its standoff: checked on the real board
 
 
@@ -491,7 +533,7 @@ MASS = {  # g, for the center of mass; most values are assumptions
     "coil": 105, "bobbin": 6, "cradle": 25, "clamp": 3, "dampers": 4, "plunger": 50, "stop": 2, "boot": 4, "wedge": 6,
     "kicker_hanger": 2, "dribbler": 8, "esc": 25, "bottom_cover": 60, "divider": 120, "deck": 70, "top_plate": 60,
     "column": 4, "battery": 200, "capacitor": 55, "power_board": 30, "kicker_board": 60, "radxa": 50, "elrs": 5,
-    "shell": 110, "optical_sensor": 5,
+    "shell": 110, "optical_sensor": 5, "camera": 6,
 }
 
 
