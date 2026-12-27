@@ -274,8 +274,12 @@ def escs():
 
 
 def DRIBBLER_ESC_BOX():
-    """Dribbler ESC flat under the divider, over the kicker clamp and between the kicker hangers (41 along X)."""
+    """Dribbler ESC flat under the divider, over the kicker clamp and between the kicker hangers: the ESC1 box, or with
+    "esc2" the pequi-ssl/placas/esc2/driblador board (50 x 34, parts facing down, flat back on the thermal pad)."""
     x0 = k.ear_x()[0] + k.EAR_W + 1.0
+    if WHEEL_ESC == "esc2":
+        w, h = pq.size("esc2_driblador")
+        return Compound((Pos(x0, -h / 2, ESC_Z1 - pq.PCB_T) * pq.board("esc2_driblador")).solids())
     return _box(x0, x0 + ESC_L, -ESC_W / 2, ESC_W / 2, ESC_Z0, ESC_Z1)
 
 
@@ -537,6 +541,8 @@ def real_models():
     r = _rock_to_robot() * rock
     r.label = "radxa_rock4d"
     x0 = k.ear_x()[0] + k.EAR_W + 1.0
+    if WHEEL_ESC == "esc2":  # the ESC2 dribbler board is its own model (envelope = real)
+        return out + [d, r]
     ed = instance(e, Pos(x0 + ESC_L / 2, 0, ESC_Z1) * Rot(Z=90) * e_to_env)
     ed.label = "esc_dribbler"
     return out + [d, r, ed]

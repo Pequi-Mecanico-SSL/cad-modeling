@@ -79,7 +79,7 @@ def size(name: str) -> tuple[float, float]:
 
 
 if __name__ == "__main__":
-    for n in ("as5047p", "hat", "energia", "pmw3389", "chute", "esc2_roda"):
+    for n in ("as5047p", "hat", "energia", "pmw3389", "chute", "esc2_roda", "esc2_driblador"):
         b = board(n)
         assert b.is_valid
         bb = b.bounding_box()
