@@ -1,0 +1,1515 @@
+{
+ "board": "esc2_roda",
+ "size": [
+  39.1,
+  45.1
+ ],
+ "parts": [
+  {
+   "ref": "C9",
+   "value": "10u 25V",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    0.775,
+    26.655,
+    2.825,
+    30.145
+   ]
+  },
+  {
+   "ref": "C24",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    10.245,
+    23.645,
+    11.255,
+    25.555
+   ]
+  },
+  {
+   "ref": "C8",
+   "value": "2.2u 50V",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    2.475,
+    15.055,
+    4.525,
+    18.545
+   ]
+  },
+  {
+   "ref": "R17",
+   "value": "2.2k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    15.285,
+    21.825,
+    16.315,
+    23.775
+   ]
+  },
+  {
+   "ref": "CB1",
+   "value": "1u 25V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    9.895,
+    8.795,
+    11.805,
+    9.805
+   ]
+  },
+  {
+   "ref": "C20",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    9.895,
+    32.445,
+    10.905,
+    34.355
+   ]
+  },
+  {
+   "ref": "J15",
+   "value": "SWCLK",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    24.802494,
+    41.90375,
+    27.394998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "C21",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    27.895,
+    21.245,
+    28.905,
+    23.155
+   ]
+  },
+  {
+   "ref": "Q1",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    20.255,
+    5.755,
+    24.145,
+    9.845
+   ]
+  },
+  {
+   "ref": "R40",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    8.085,
+    37.625,
+    9.115,
+    39.575
+   ]
+  },
+  {
+   "ref": "C23",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    27.895,
+    25.645,
+    28.905,
+    27.555
+   ]
+  },
+  {
+   "ref": "C32",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    13.344999,
+    36.095,
+    15.254999,
+    37.105
+   ]
+  },
+  {
+   "ref": "R12",
+   "value": "1.5k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    12.885,
+    24.625,
+    13.915,
+    26.575
+   ]
+  },
+  {
+   "ref": "R25",
+   "value": "12k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    26.685,
+    23.425,
+    27.715,
+    25.375
+   ]
+  },
+  {
+   "ref": "C7",
+   "value": "1u 50V",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    0.375,
+    15.055,
+    2.425,
+    18.545
+   ]
+  },
+  {
+   "ref": "RS3",
+   "value": "3m",
+   "footprint": "R_1206_3216Metric",
+   "side": "F",
+   "box": [
+    29.875,
+    15.425,
+    34.525,
+    17.775
+   ]
+  },
+  {
+   "ref": "C4",
+   "value": "10u 50V",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    17.805,
+    10.255,
+    20.195,
+    14.945
+   ]
+  },
+  {
+   "ref": "R43",
+   "value": "1k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    9.285,
+    37.625,
+    10.315,
+    39.575
+   ]
+  },
+  {
+   "ref": "C14",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    16.495,
+    14.845,
+    17.505,
+    16.755
+   ]
+  },
+  {
+   "ref": "CH3",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    34.195,
+    5.845,
+    35.205,
+    7.755
+   ]
+  },
+  {
+   "ref": "J6",
+   "value": "HALL1",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    5.902494,
+    41.90375,
+    8.494998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "C10",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    3.045,
+    29.095,
+    4.955,
+    30.105
+   ]
+  },
+  {
+   "ref": "J9",
+   "value": "HALL 3V3",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    14.002494,
+    41.90375,
+    16.594998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "Q3",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    25.255,
+    5.755,
+    29.145,
+    9.845
+   ]
+  },
+  {
+   "ref": "R8",
+   "value": "1k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    26.025,
+    36.485,
+    27.975,
+    37.515
+   ]
+  },
+  {
+   "ref": "RT2",
+   "value": "10k B3380",
+   "footprint": "R_0603_1608Metric",
+   "side": "F",
+   "box": [
+    17.975,
+    27.825,
+    21.025,
+    29.375
+   ]
+  },
+  {
+   "ref": "CB3",
+   "value": "1u 25V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    15.895,
+    5.895,
+    17.805,
+    6.905
+   ]
+  },
+  {
+   "ref": "H2",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2",
+   "side": "F",
+   "box": [
+    33.802488,
+    0.203745,
+    38.794999,
+    5.196254
+   ]
+  },
+  {
+   "ref": "R28",
+   "value": "47k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    8.485,
+    26.425,
+    9.515,
+    28.375
+   ]
+  },
+  {
+   "ref": "CH2",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    29.195,
+    5.845,
+    30.205,
+    7.755
+   ]
+  },
+  {
+   "ref": "C35",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    33.945,
+    29.895,
+    35.855,
+    30.905
+   ]
+  },
+  {
+   "ref": "R1",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    37.785,
+    27.225,
+    38.815,
+    29.175
+   ]
+  },
+  {
+   "ref": "R44",
+   "value": "1k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    11.835,
+    37.625,
+    12.865,
+    39.575
+   ]
+  },
+  {
+   "ref": "C26",
+   "value": "10n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    22.295,
+    29.045,
+    23.305,
+    30.955
+   ]
+  },
+  {
+   "ref": "R9",
+   "value": "1k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    26.025,
+    38.285,
+    27.975,
+    39.315
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    1.745,
+    5.395,
+    3.655,
+    6.405
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "STSPIN32G4",
+   "footprint": "QFN-64-1EP_9x9mm_P0.5mm_EP4.1x4.1mm",
+   "side": "F",
+   "box": [
+    5.455,
+    11.055,
+    15.745,
+    21.345
+   ]
+  },
+  {
+   "ref": "D3",
+   "value": "100V 1A",
+   "footprint": "D_SOD-123F",
+   "side": "F",
+   "box": [
+    0.355,
+    19.005,
+    4.845,
+    21.395
+   ]
+  },
+  {
+   "ref": "RG1",
+   "value": "10",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    24.185,
+    7.925,
+    25.215,
+    9.875
+   ]
+  },
+  {
+   "ref": "R21",
+   "value": "12k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    8.685,
+    32.425,
+    9.715,
+    34.375
+   ]
+  },
+  {
+   "ref": "C15",
+   "value": "1u 16V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    6.345,
+    21.345,
+    7.355,
+    23.255
+   ]
+  },
+  {
+   "ref": "J16",
+   "value": "NRST",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    27.502494,
+    41.90375,
+    30.094998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "H3",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2",
+   "side": "F",
+   "box": [
+    0.202488,
+    39.803745,
+    5.194999,
+    44.796254
+   ]
+  },
+  {
+   "ref": "C22",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    27.895,
+    23.445,
+    28.905,
+    25.355
+   ]
+  },
+  {
+   "ref": "J8",
+   "value": "HALL3",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    11.302494,
+    41.90375,
+    13.894998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "U3",
+   "value": "INA240A1PW",
+   "footprint": "TSSOP-8_4.4x3mm_P0.65mm",
+   "side": "F",
+   "box": [
+    1.805,
+    6.505,
+    9.595,
+    10.095
+   ]
+  },
+  {
+   "ref": "R16",
+   "value": "22k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    14.085,
+    27.425,
+    15.115,
+    29.375
+   ]
+  },
+  {
+   "ref": "J3",
+   "value": "FASE U",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    20.355,
+    0.775,
+    24.045,
+    4.025
+   ]
+  },
+  {
+   "ref": "C18",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    4.245,
+    13.095,
+    5.255,
+    15.005
+   ]
+  },
+  {
+   "ref": "CH1",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    24.195,
+    5.845,
+    25.205,
+    7.755
+   ]
+  },
+  {
+   "ref": "H1",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2",
+   "side": "F",
+   "box": [
+    0.202488,
+    0.203745,
+    5.194999,
+    5.196254
+   ]
+  },
+  {
+   "ref": "C16",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    7.395,
+    21.345,
+    8.405,
+    23.255
+   ]
+  },
+  {
+   "ref": "R11",
+   "value": "1.5k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    12.885,
+    21.825,
+    13.915,
+    23.775
+   ]
+  },
+  {
+   "ref": "U4",
+   "value": "AS5047P",
+   "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+   "side": "F",
+   "box": [
+    16.705,
+    18.555,
+    22.295,
+    26.445
+   ]
+  },
+  {
+   "ref": "C27",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    23.095,
+    19.445,
+    24.105,
+    21.355
+   ]
+  },
+  {
+   "ref": "Q4",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    25.255,
+    10.155,
+    29.145,
+    14.245
+   ]
+  },
+  {
+   "ref": "R14",
+   "value": "22k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    14.085,
+    21.825,
+    15.115,
+    23.775
+   ]
+  },
+  {
+   "ref": "J5",
+   "value": "FASE W",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    29.855,
+    0.775,
+    33.545,
+    4.025
+   ]
+  },
+  {
+   "ref": "R22",
+   "value": "150k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    25.485,
+    21.225,
+    26.515,
+    23.175
+   ]
+  },
+  {
+   "ref": "C34",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    31.335,
+    36.045,
+    32.345,
+    37.955
+   ]
+  },
+  {
+   "ref": "C25",
+   "value": "10n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    10.245,
+    29.195,
+    12.155,
+    30.205
+   ]
+  },
+  {
+   "ref": "RG3",
+   "value": "10",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    29.185,
+    7.925,
+    30.215,
+    9.875
+   ]
+  },
+  {
+   "ref": "C11",
+   "value": "1u 25V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    6.645,
+    25.475,
+    8.555,
+    26.485
+   ]
+  },
+  {
+   "ref": "D5",
+   "value": "branco",
+   "footprint": "LED_0603_1608Metric",
+   "side": "F",
+   "box": [
+    22.875,
+    38.025,
+    25.925,
+    39.575
+   ]
+  },
+  {
+   "ref": "R15",
+   "value": "22k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    14.085,
+    24.625,
+    15.115,
+    26.575
+   ]
+  },
+  {
+   "ref": "J11",
+   "value": "CANH",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    29.102494,
+    25.30375,
+    31.694998,
+    27.896249
+   ]
+  },
+  {
+   "ref": "D1",
+   "value": "BZT52C15S",
+   "footprint": "D_SOD-323",
+   "side": "F",
+   "box": [
+    34.455,
+    26.755,
+    37.745,
+    28.745
+   ]
+  },
+  {
+   "ref": "Q2",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    20.255,
+    10.155,
+    24.145,
+    14.245
+   ]
+  },
+  {
+   "ref": "H4",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2",
+   "side": "F",
+   "box": [
+    33.802488,
+    39.803745,
+    38.794999,
+    44.796254
+   ]
+  },
+  {
+   "ref": "L1",
+   "value": "18uH 1A",
+   "footprint": "L_Sunlord_SWPA4030S",
+   "side": "F",
+   "box": [
+    0.605,
+    21.655,
+    5.195,
+    26.345
+   ]
+  },
+  {
+   "ref": "R3",
+   "value": "22",
+   "footprint": "R_1206_3216Metric",
+   "side": "F",
+   "box": [
+    5.375,
+    23.165,
+    10.025,
+    25.515
+   ]
+  },
+  {
+   "ref": "RS4",
+   "value": "5m",
+   "footprint": "R_1206_3216Metric",
+   "side": "F",
+   "box": [
+    5.275,
+    4.225,
+    9.925,
+    6.575
+   ]
+  },
+  {
+   "ref": "R4",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    4.485,
+    16.025,
+    5.515,
+    17.975
+   ]
+  },
+  {
+   "ref": "R30",
+   "value": "4.7k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    10.225,
+    30.185,
+    12.175,
+    31.215
+   ]
+  },
+  {
+   "ref": "R5",
+   "value": "39k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    0.435,
+    10.525,
+    1.465,
+    12.475
+   ]
+  },
+  {
+   "ref": "C30",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    8.245,
+    36.095,
+    10.155,
+    37.105
+   ]
+  },
+  {
+   "ref": "R7",
+   "value": "NM 120",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    30.775,
+    24.085,
+    32.725,
+    25.115
+   ]
+  },
+  {
+   "ref": "R6",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    1.025,
+    13.935,
+    2.975,
+    14.965
+   ]
+  },
+  {
+   "ref": "Q6",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    30.255,
+    10.155,
+    34.145,
+    14.245
+   ]
+  },
+  {
+   "ref": "C5",
+   "value": "10u 50V",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    35.205,
+    5.455,
+    37.595,
+    10.145
+   ]
+  },
+  {
+   "ref": "RG6",
+   "value": "10",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    34.185,
+    12.824999,
+    35.215,
+    14.774999
+   ]
+  },
+  {
+   "ref": "C31",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    10.795,
+    36.095,
+    12.705,
+    37.105
+   ]
+  },
+  {
+   "ref": "J13",
+   "value": "3V3",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    19.402494,
+    41.90375,
+    21.994998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "C28",
+   "value": "1u 16V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    23.095,
+    23.645,
+    24.105,
+    25.555
+   ]
+  },
+  {
+   "ref": "R23",
+   "value": "12k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    26.685,
+    21.225,
+    27.715,
+    23.175
+   ]
+  },
+  {
+   "ref": "C2",
+   "value": "1n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    10.245,
+    21.395,
+    11.255,
+    23.305
+   ]
+  },
+  {
+   "ref": "C3",
+   "value": "10u 50V",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    17.805,
+    5.455,
+    20.195,
+    10.145
+   ]
+  },
+  {
+   "ref": "D4",
+   "value": "vermelho",
+   "footprint": "LED_0603_1608Metric",
+   "side": "F",
+   "box": [
+    22.875,
+    36.225,
+    25.925,
+    37.775
+   ]
+  },
+  {
+   "ref": "C13",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    7.495,
+    27.445,
+    8.505,
+    29.355
+   ]
+  },
+  {
+   "ref": "D2",
+   "value": "SMAJ28CA",
+   "footprint": "D_SMA",
+   "side": "F",
+   "box": [
+    9.955,
+    0.155,
+    17.045,
+    3.745
+   ]
+  },
+  {
+   "ref": "RG2",
+   "value": "10",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    24.185,
+    12.824999,
+    25.215,
+    14.774999
+   ]
+  },
+  {
+   "ref": "R29",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    9.485,
+    26.425,
+    10.515,
+    28.375
+   ]
+  },
+  {
+   "ref": "J1",
+   "value": "V+",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    5.155,
+    0.775,
+    8.845,
+    4.025
+   ]
+  },
+  {
+   "ref": "Q7",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    34.655,
+    22.655,
+    38.545,
+    26.745
+   ]
+  },
+  {
+   "ref": "C12",
+   "value": "10u 25V",
+   "footprint": "C_0805_2012Metric",
+   "side": "F",
+   "box": [
+    5.375,
+    26.655,
+    7.425,
+    30.145
+   ]
+  },
+  {
+   "ref": "C17",
+   "value": "100n 50V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    9.245,
+    21.345,
+    10.255,
+    23.255
+   ]
+  },
+  {
+   "ref": "R42",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    13.185,
+    37.625,
+    14.215,
+    39.575
+   ]
+  },
+  {
+   "ref": "J14",
+   "value": "SWDIO",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    22.102494,
+    41.90375,
+    24.694998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "C6",
+   "value": "10u 50V",
+   "footprint": "C_1206_3216Metric",
+   "side": "F",
+   "box": [
+    35.205,
+    10.255,
+    37.595,
+    14.945
+   ]
+  },
+  {
+   "ref": "R2",
+   "value": "100",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    1.425,
+    10.085,
+    3.375,
+    11.115
+   ]
+  },
+  {
+   "ref": "R41",
+   "value": "10k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    10.634999,
+    37.625,
+    11.664999,
+    39.575
+   ]
+  },
+  {
+   "ref": "J17",
+   "value": "GND",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    30.202494,
+    41.90375,
+    32.794998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "U5",
+   "value": "TCAN3413",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "side": "F",
+   "box": [
+    28.455,
+    28.255,
+    33.945,
+    35.745
+   ]
+  },
+  {
+   "ref": "J4",
+   "value": "FASE V",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    25.155,
+    0.775,
+    28.845,
+    4.025
+   ]
+  },
+  {
+   "ref": "Q5",
+   "value": "BSZ084N08NS5",
+   "footprint": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+   "side": "F",
+   "box": [
+    30.255,
+    5.755,
+    34.145,
+    9.845
+   ]
+  },
+  {
+   "ref": "R18",
+   "value": "2.2k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    15.285,
+    24.625,
+    16.315,
+    26.575
+   ]
+  },
+  {
+   "ref": "J10",
+   "value": "HALL GND",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    16.702494,
+    41.90375,
+    19.294998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "J7",
+   "value": "HALL2",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    8.602494,
+    41.90375,
+    11.194998,
+    44.496249
+   ]
+  },
+  {
+   "ref": "J12",
+   "value": "CANL",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "side": "F",
+   "box": [
+    31.802494,
+    25.30375,
+    34.394998,
+    27.896249
+   ]
+  },
+  {
+   "ref": "RS1",
+   "value": "3m",
+   "footprint": "R_1206_3216Metric",
+   "side": "F",
+   "box": [
+    19.875,
+    15.425,
+    24.525,
+    17.775
+   ]
+  },
+  {
+   "ref": "RT1",
+   "value": "10k B3380",
+   "footprint": "R_0603_1608Metric",
+   "side": "F",
+   "box": [
+    16.915,
+    17.025,
+    19.965,
+    18.575
+   ]
+  },
+  {
+   "ref": "RG4",
+   "value": "10",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    29.185,
+    12.824999,
+    30.215,
+    14.774999
+   ]
+  },
+  {
+   "ref": "R45",
+   "value": "1k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    14.385,
+    37.625,
+    15.415,
+    39.575
+   ]
+  },
+  {
+   "ref": "R27",
+   "value": "12k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    26.685,
+    25.625,
+    27.715,
+    27.575
+   ]
+  },
+  {
+   "ref": "J2",
+   "value": "GND",
+   "footprint": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "side": "F",
+   "box": [
+    34.755,
+    18.575,
+    38.445,
+    21.825
+   ]
+  },
+  {
+   "ref": "R31",
+   "value": "4.7k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    21.085,
+    29.025,
+    22.115,
+    30.975
+   ]
+  },
+  {
+   "ref": "R19",
+   "value": "2.2k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    15.285,
+    27.425,
+    16.315,
+    29.375
+   ]
+  },
+  {
+   "ref": "CB2",
+   "value": "1u 25V",
+   "footprint": "C_0402_1005Metric",
+   "side": "F",
+   "box": [
+    12.895,
+    7.395,
+    14.805,
+    8.405
+   ]
+  },
+  {
+   "ref": "RG5",
+   "value": "10",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    34.185,
+    7.925,
+    35.215,
+    9.875
+   ]
+  },
+  {
+   "ref": "R20",
+   "value": "150k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    7.485,
+    32.425,
+    8.515,
+    34.375
+   ]
+  },
+  {
+   "ref": "R13",
+   "value": "1.5k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    12.885,
+    27.425,
+    13.915,
+    29.375
+   ]
+  },
+  {
+   "ref": "RS2",
+   "value": "3m",
+   "footprint": "R_1206_3216Metric",
+   "side": "F",
+   "box": [
+    24.875,
+    15.425,
+    29.525,
+    17.775
+   ]
+  },
+  {
+   "ref": "R26",
+   "value": "150k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    25.485,
+    25.625,
+    26.515,
+    27.575
+   ]
+  },
+  {
+   "ref": "R24",
+   "value": "150k",
+   "footprint": "R_0402_1005Metric",
+   "side": "F",
+   "box": [
+    25.485,
+    23.425,
+    26.515,
+    25.375
+   ]
+  }
+ ],
+ "outline": [
+  [
+   39.0,
+   45.0
+  ],
+  [
+   0.0,
+   45.0
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   39.0,
+   0.0
+  ]
+ ]
+}

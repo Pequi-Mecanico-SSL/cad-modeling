@@ -14,9 +14,10 @@ Frame: floor at Z=0, robot centered on the Z axis, front along +X.
 """
 
 import math
+import sys
 from itertools import combinations
 
-from build123d import Align, Box, Color, Compound, Cylinder, Pos, Rot, Sphere, import_step
+from build123d import Align, Box, Color, Compound, Cylinder, Location, Plane, Pos, Rot, Sphere, import_step
 
 from components import esc as esc_c
 from components import placas_pequi as pq
@@ -66,6 +67,12 @@ Y_1404_TOP = BAR_Y1 + SIDE_PLATE_T + GEAR_T
 Y_1404_BASE = Y_1404_TOP + M1404_L
 DRIB_ENC_Y = BAR_Y0 - SIDE_PLATE_T - 1.5 - AIR_GAP
 
+# --- wheel ESC: "esc2" = pequi-ssl/placas/esc2/roda (STSPIN32G4, 39 x 45, AS5047P on the motor axis, every part on the
+# side facing the motor), in place of the encoder board; "esc1" = B-G431B-ESC1 under the divider + AS5047P board
+WHEEL_ESC = "esc1" if "esc1" in sys.argv[1:] else "esc2"
+ESC2_W, ESC2_H = pq.size("esc2_roda")
+ESC2_CHIP = (19.5, 22.5)  # AS5047P centre in the KiCad frame (motor axis)
+ESC2_HOLDER_T = 2.0
 # --- ESCs and optical sensors ---
 # ESC1 without the ST-LINK strip, lying flat: 41 tangential x 18.25 radial x 4.76 (STEP: Z -1.4..3.36 in esc.py's frame)
 ESC_L, ESC_W, ESC_T = esc_c.ESC_SIZE[1], 18.25, 4.76
@@ -153,12 +160,34 @@ def wheel_module(i, a):
     out.append(_named(br, f"bracket_{i}", BLUE))
     out.append(_named(_cyl_r(a, R_MOTOR_BACK - MAGNET_T, R_MOTOR_BACK, 6.0, AXIS_Z), f"magnet_{i}", Color(0.6, 0.1, 0.1)))
     pcb_r1 = R_MOTOR_BACK - MAGNET_T - AIR_GAP
+    if WHEEL_ESC == "esc2":
+        out += esc2_module(i, a, pcb_r1)
+        return out
     out.append(_named(_box_r(a, pcb_r1 - ENC_PCB[0], pcb_r1, *ENC_T, AXIS_Z - ENC_PCB[2] / 2, AXIS_Z + ENC_PCB[2] / 2),
                       f"encoder_{i}", Color(0.1, 0.5, 0.2)))
     # encoder holder: printed plate hung from the divider, PCB screwed on its outer face
     h = _box_r(a, R_ENC_BACK, R_ENC_BACK + HOLDER_T, *ENC_T, AXIS_Z - ENC_PCB[2] / 2, DIV_Z0)
     h += _box_r(a, R_ENC_BACK - 6, R_ENC_BACK + HOLDER_T, *ENC_T, DIV_Z0 - 3, DIV_Z0)
     out.append(_named(h, f"encoder_holder_{i}", BLUE))
+    return out
+
+
+def esc2_module(i, a, chip_r):
+    """ESC2 behind the motor: KiCad x tangential, KiCad y down (y = 0, the phase/V+ wire edge, toward the divider),
+    parts toward the motor with the AS5047P top at chip_r (magnet + air gap); printed holder plate on the flat back,
+    hung from the divider, with a window for the wire pads (wires soldered from the back)."""
+    tssop = pq.HEIGHT["TSSOP-14_4.4x5mm_P0.65mm"]
+    r_face = chip_r - tssop  # board face with the parts
+    to_robot = Rot(Z=a) * Location(Plane((r_face, 0, AXIS_Z), x_dir=(0, 1, 0), z_dir=(-1, 0, 0)))
+    b = Compound((to_robot * Pos(-ESC2_CHIP[0], -ESC2_CHIP[1], 0) * pq.board("esc2_roda")).solids())
+    out = [_named(b, f"esc2_{i}", Color(0.2, 0.7, 0.3))]
+    t0, t1 = -ESC2_CHIP[0], ESC2_W - ESC2_CHIP[0]
+    zb, zt = AXIS_Z - (ESC2_H - ESC2_CHIP[1]), AXIS_Z + ESC2_CHIP[1]
+    r1 = r_face - pq.PCB_T
+    h = _box_r(a, r1 - ESC2_HOLDER_T, r1, t0, t1, zb, DIV_Z0)
+    h -= _box_r(a, r1 - ESC2_HOLDER_T - 1, r1 + 1, t0 + 4.0, t1 - 4.0, zb + 4.0, zt - 5.0)  # window: wires, lighter
+    h -= _box_r(a, r1 - ESC2_HOLDER_T - 1, r1 + 1, t0 + 4.0, t1 - 4.0, zt - 5.0, zt + 0.1)  # wire pads on the top edge
+    out.append(_named(h, f"esc2_holder_{i}", BLUE))
     return out
 
 
@@ -237,8 +266,9 @@ def _inside_footprint(cx, cy, ang, w, t, r=87.5):
 def escs():
     """One ESC flat on the divider underside right over its motor (phase wires ~25 mm to the motor's cable tab),
     the dribbler ESC flat over the kicker."""
-    out = [_named(_box_r(a, ESC_R0, ESC_R0 + ESC_W, -ESC_L / 2, ESC_L / 2, ESC_Z0, ESC_Z1), f"esc_{i}", Color(0.2, 0.7, 0.3))
-           for i, a in enumerate(ANGLES)]
+    out = [] if WHEEL_ESC == "esc2" else [
+        _named(_box_r(a, ESC_R0, ESC_R0 + ESC_W, -ESC_L / 2, ESC_L / 2, ESC_Z0, ESC_Z1), f"esc_{i}", Color(0.2, 0.7, 0.3))
+        for i, a in enumerate(ANGLES)]
     out.append(_named(DRIBBLER_ESC_BOX(), "esc_dribbler", Color(0.2, 0.7, 0.3)))
     return out
 
@@ -496,9 +526,11 @@ def real_models():
         m = Rot(Z=a) * Pos(R_FLANGE, 0, AXIS_Z) * Rot(Y=90) * Pos(0, 0, -DF45M_STEP_FLANGE_Z) * Rot(Z=180 if TAB_FLIP[i] else 0) * motor
         m.label = f"motor_{i}"
         # ESC: width radial, length tangential, motor pads (+Y in esc.py) toward the motor's cable tab
-        ec = instance(e, Rot(Z=a) * Pos(ESC_R0 + ESC_W / 2, 0, ESC_Z1) * Rot(Z=0 if TAB_FLIP[i] else 180) * e_to_env)
-        ec.label = f"esc_{i}"
-        out += [w, m, ec]
+        out += [w, m]
+        if WHEEL_ESC == "esc1":
+            ec = instance(e, Rot(Z=a) * Pos(ESC_R0 + ESC_W / 2, 0, ESC_Z1) * Rot(Z=0 if TAB_FLIP[i] else 180) * e_to_env)
+            ec.label = f"esc_{i}"
+            out.append(ec)
     d = Pos(M1404_X, Y_1404_BASE, k.BAR_Z) * Rot(X=90) * Pos(0, 0, 0.13) * m1404
     d.label = "dribbler_motor_1404"
     (mx0, my0, mz0), (mx1, my1, mz1) = ROCK4D_STEP_BB
@@ -531,7 +563,7 @@ def check_envelopes_match(envs, reals, tol=0.6):
 MASS = {  # g, for the center of mass; most values are assumptions
     "wheel": 30, "motor": 110, "bracket": 15, "encoder": 4, "encoder_holder": 4, "magnet": 1,
     "coil": 105, "bobbin": 6, "cradle": 25, "clamp": 3, "dampers": 4, "plunger": 50, "stop": 2, "boot": 4, "wedge": 6,
-    "kicker_hanger": 2, "dribbler": 8, "esc": 25, "bottom_cover": 60, "divider": 120, "deck": 70, "top_plate": 60,
+    "kicker_hanger": 2, "dribbler": 8, "esc": 25, "esc2": 12, "esc2_holder": 6, "bottom_cover": 60, "divider": 120, "deck": 70, "top_plate": 60,
     "column": 4, "battery": 200, "capacitor": 55, "power_board": 30, "kicker_board": 60, "radxa": 50, "elrs": 5,
     "shell": 110, "optical_sensor": 5, "camera": 6,
 }
@@ -548,6 +580,7 @@ def center_of_mass(children):
 
 
 if __name__ == "__main__":
+    print("wheel ESC:", WHEEL_ESC)
     print(f"wheel r {R_WHEEL:.2f}, flange r {R_FLANGE:.2f}, motor back r {R_MOTOR_BACK:.2f}, encoder back r {R_ENC_BACK:.2f}")
     env = robot_envelopes()
     check_robot_envelope(Compound(children=robot_envelopes()))

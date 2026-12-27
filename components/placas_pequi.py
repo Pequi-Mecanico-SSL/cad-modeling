@@ -39,7 +39,10 @@ HEIGHT = {  # mm off the board
     "LED_0603_1608Metric": 0.8, "LED_0805_2012Metric": 1.0,  # assumed
     "TO-252-2": 2.4, "D_SOD-123": 1.35, "D_SOD-323": 1.1,  # datasheet (IRFR420 DPAK, BZT52 SOD-123, zener SOD-323)
     "L_Coilcraft_XAL7070": 7.1,  # kicker 3V3 buck inductor (Coilcraft XAL7070, 7.1 mm max)
-    "R_Cimento_5W_Vertical": 30.0,  # Yageo SQM500 vertical: 25 mm body 4-5 mm off the board (dump resistors R108/R125)
+    "R_Cimento_5W_Vertical": 30.0,
+    # esc2_roda (STSPIN32G4 wheel ESC)
+    "L_Sunlord_SWPA4030S": 3.0, "QFN-64-1EP_9x9mm_P0.5mm_EP4.1x4.1mm": 1.0, "VSON-8_3.3x3.3mm_P0.65mm_NexFET": 1.05,
+    "TSSOP-8_4.4x3mm_P0.65mm": 1.2, "C_0402_1005Metric": 0.55,  # datasheet / IPC max  # Yageo SQM500 vertical: 25 mm body 4-5 mm off the board (dump resistors R108/R125)
 }
 SKIP = ("MountingHole", "TestPoint", "SolderJumper", "SolderWire")
 
@@ -76,7 +79,7 @@ def size(name: str) -> tuple[float, float]:
 
 
 if __name__ == "__main__":
-    for n in ("as5047p", "hat", "energia", "pmw3389", "chute"):
+    for n in ("as5047p", "hat", "energia", "pmw3389", "chute", "esc2_roda"):
         b = board(n)
         assert b.is_valid
         bb = b.bounding_box()
