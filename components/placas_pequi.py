@@ -49,6 +49,9 @@ HEIGHT = {  # mm off the board
     "Wio-LR2021_V1": 2.8,  # Seeed: 17,07 x 10,42 x 2,8
     "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y": 0.86, "WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm": 0.8, "SOT-323_SC-70": 1.1,  # datasheet
     "JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal": 5.0,  # assumed: com o plugue  # datasheet / IPC max  # Yageo SQM500 vertical: 25 mm body 4-5 mm off the board (dump resistors R108/R125)
+    "CP_Radial_D30.0mm_P10.00mm_SnapIn": 27.0,  # 680 uF 200 V, lata de 25 mm + tolerância
+    "Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical": 25.0,  # assumed: plugue encaixado + curva dos fios (face de baixo)
+    "PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left": 22.0,  # assumed: como o THT: Dupont + curva dos fios (face de baixo)
 }
 SKIP = ("MountingHole", "TestPoint", "SolderJumper", "SolderWire")
 
