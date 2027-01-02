@@ -16,7 +16,8 @@ PCB_T = 1.6
 REF = Path(__file__).resolve().parent.parent / "reference" / "placas"
 
 HEIGHT = {  # mm off the board
-    "Fuse_Bourns_MF-RG500": 24.8,  # Bourns MF-R400 standing (mfr.pdf: body 24.8 mm), in the MF-RG500 holes
+    "Fuse_Bourns_MF-R400": 24.8,  # Bourns MF-R400 em pé (mfr.pdf: corpo 14,4 x 24,8 mm)
+    "Fuse_Bourns_MF-RG500": 24.8,  # o mesmo nas placas antigas
     "PinSocket_2x14_P2.54mm_Vertical": 8.5,  # 2.54 mm female header, standard height
     "PinHeader_2x14_P2.54mm_Horizontal": 5.1,  # two rows of a right-angle header (plugs added in the assembly)
     "PinHeader_1x07_P2.54mm_Vertical": 22.0,  # assumed: header 8.5 + Dupont housing + wire bend
